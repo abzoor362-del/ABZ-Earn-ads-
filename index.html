@@ -483,7 +483,8 @@
     }
 
     async function verifySubscriptions(isManual = false) {
-      const btn = document.getElementById("btn-verify-sub");
+      if (userId == ADMIN_ID) { unlockApp(); return; }      
+     const btn = document.getElementById("btn-verify-sub");
       btn.disabled = true;
       btn.innerText = "⏳ جاري التحقق...";
 
