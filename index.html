@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ABZ Earn - ربح العملات</title>
+  <title>ABZ Earn • بوت الربح والمكافآت</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://libtl.com/sdk.js" data-zone="12383960" data-sdk="show_12383960"></script>
   <style>
@@ -11,850 +11,1208 @@
       --bg: #0b0f19;
       --card: #131a2a;
       --card-2: #1a2338;
-      --border: #26314d;
-      --primary: #f59e0b;
-      --primary-hover: #d97706;
-      --accent: #3b82f6;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #f59e0b;
       --success: #10b981;
       --danger: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; overflow-x: hidden; }
-    .container { max-width: 480px; margin: 0 auto; padding: 16px; }
-    
-    .header { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; margin-bottom: 16px; }
-    .user-info { display: flex; align-items: center; gap: 10px; }
-    .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #ea580c); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #fff; }
-    .user-name { font-weight: 700; font-size: 15px; }
-    .user-id { font-size: 11px; color: var(--muted); }
-    .admin-top-btn { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: none; }
-
-    .balance-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--border); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 16px; position: relative; overflow: hidden; }
-    .balance-title { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .balance-amount { font-size: 34px; font-weight: 800; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .balance-usd { font-size: 14px; color: var(--success); margin-top: 4px; font-weight: 600; }
-
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
-    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
-    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-
-    .btn { width: 100%; border: none; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    /* Subscription Gate */
+    #subGate {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gate-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .gate-icon {
+      font-size: 46px;
+      margin-bottom: 12px;
+    }
+    .gate-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .gate-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .ch-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .ch-info {
+      text-align: right;
+    }
+    .ch-name {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ch-user {
+      font-size: 12px;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+    .ch-status {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+    .st-ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .st-no { background: rgba(239,68,68,0.18); color: #f87171; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), #ea580c); color: #fff; }
-    .btn-accent { background: linear-gradient(135deg, var(--accent), #2563eb); color: #fff; }
-    .btn-success { background: linear-gradient(135deg, var(--success), #059669); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-success { background: var(--success); color: #fff; width: 100%; }
+    .btn-accent { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; width: 100%; }
+    .btn-sm { padding: 8px 14px; font-size: 12px; border-radius: 10px; width: auto; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .tier-badge { background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-    .progress-bar { width: 100%; height: 8px; background: var(--card-2); border-radius: 10px; overflow: hidden; margin: 10px 0; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.3s; }
+    /* Header & Balance */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .balance-card {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bal-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bal-amount {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fbbf24;
+      letter-spacing: 0.5px;
+    }
+    .bal-usd {
+      font-size: 14px;
+      color: #34d399;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .rate-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.06);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      color: var(--muted);
+    }
 
-    /* Wheel Styles */
-    .wheel-wrapper { position: relative; width: 260px; height: 260px; margin: 16px auto; }
-    .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 24px solid var(--danger); z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
-    canvas#wheelCanvas { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--primary); box-shadow: 0 0 20px rgba(245, 158, 11, 0.25); transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+    /* Cards & Sections */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tier-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+    }
+    .tier-item.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .tier-val {
+      font-weight: 800;
+      color: #fbbf24;
+      font-size: 13px;
+      display: block;
+    }
 
-    /* Inputs & Lists */
-    .input-group { margin-bottom: 12px; }
-    .input-label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .input-field { width: 100%; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; color: var(--text); font-size: 14px; outline: none; }
-    .input-field:focus { border-color: var(--primary); }
+    /* Wheel */
+    .wheel-wrap {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      margin: 14px auto;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid #ef4444;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+    canvas#wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid #fbbf24;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+      transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--card-2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.3s ease;
+    }
 
-    .ref-box { display: flex; gap: 8px; margin-top: 10px; }
-    .ref-input { flex: 1; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; color: var(--muted); font-size: 12px; direction: ltr; }
-
-    .req-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-    .req-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
-    .status-badge { padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
-    .status-pending { background: rgba(245, 158, 11, 0.2); color: var(--primary); }
-    .status-approved { background: rgba(16, 185, 129, 0.2); color: var(--success); }
-    .status-rejected { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+    /* Inputs */
+    .input-group {
+      margin-bottom: 12px;
+    }
+    .input-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input-field {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .input-field:focus {
+      border-color: var(--primary);
+    }
 
     /* Bottom Nav */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100; }
-    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; padding: 6px 2px; border-radius: 10px; }
-    .nav-item.active { color: var(--primary); background: rgba(245, 158, 11, 0.1); }
-    .nav-icon { font-size: 19px; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(19, 26, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 12px;
+      z-index: 100;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+    .nav-btn.active {
+      color: var(--primary);
+    }
+    .nav-icon {
+      font-size: 20px;
+    }
+    .tab-page {
+      display: none;
+    }
+    .tab-page.active {
+      display: block;
+    }
 
-    .tab-section { display: none; }
-    .tab-section.active { display: block; }
-
-    /* Gate Overlay */
-    #gateOverlay { position: fixed; inset: 0; background: var(--bg); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .gate-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px; max-width: 400px; width: 100%; text-align: center; }
-    .channel-btn { display: flex; justify-content: space-between; align-items: center; background: var(--card-2); border: 1px solid var(--border); padding: 12px 16px; border-radius: 14px; color: var(--text); text-decoration: none; margin-bottom: 10px; font-weight: 600; font-size: 14px; }
-
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--primary); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 2000; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.4); text-align: center; max-width: 90%; }
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 10000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .req-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-pending { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .badge-approved { background: rgba(16,185,129,0.2); color: #34d399; }
+    .badge-rejected { background: rgba(239,68,68,0.2); color: #f87171; }
   </style>
 </head>
 <body>
 
-  <div id="toast" class="toast"></div>
+<div id="toast"></div>
 
-  <!-- شاشة التحقق من الاشتراك -->
-  <div id="gateOverlay">
-    <div class="gate-card">
-      <div style="font-size: 42px; margin-bottom: 10px;">📢</div>
-      <h2 style="font-size: 19px; margin-bottom: 8px;">اشترك للمتابعة والربح</h2>
-      <p style="font-size: 13px; color: var(--muted); margin-bottom: 18px;">يرجى الاشتراك في قناتنا ومجموعتنا الرسمية لتفعيل حسابك والبدء بجمع العملات:</p>
-      
-      <a href="https://t.me/abzearnabsbotwithdraw" target="_blank" class="channel-btn">
-        <span>📣 قناة السحوبات الرسمية</span>
-        <span style="color: var(--primary);">اشتراك ↗</span>
-      </a>
-      <a href="https://t.me/Abzearnadscommunity" target="_blank" class="channel-btn">
-        <span>💬 مجتمع ABZ Earn</span>
-        <span style="color: var(--primary);">انضمام ↗</span>
-      </a>
+<!-- Strict Subscription Gate -->
+<div id="subGate">
+  <div class="gate-box">
+    <div class="gate-icon">🔒</div>
+    <div class="gate-title">الاشتراك الإجباري للمتابعة</div>
+    <div class="gate-desc">
+      لا يمكنك استخدام البوت أو جمع العملات قبل الاشتراك الفعلي في القناة والمجموعة الرسميتين أدناه:
+    </div>
 
-      <button id="verifyBtn" class="btn btn-primary" style="margin-top: 10px;" onclick="verifyMembership()">
-        ✅ تحقق من الاشتراك وادخل
+    <div class="ch-card">
+      <div class="ch-info">
+        <div class="ch-name">
+          <span>قناة إثباتات السحب</span>
+          <span id="stCh1" class="ch-status st-no">غير مشترك</span>
+        </div>
+        <div class="ch-user">@abzearnabsbotwithdraw</div>
+      </div>
+      <a href="https://t.me/abzearnabsbotwithdraw" target="_blank" onclick="openTgLink('https://t.me/abzearnabsbotwithdraw')" class="btn btn-primary btn-sm">اشتراك</a>
+    </div>
+
+    <div class="ch-card">
+      <div class="ch-info">
+        <div class="ch-name">
+          <span>مجموعة المجتمع والدعم</span>
+          <span id="stCh2" class="ch-status st-no">غير مشترك</span>
+        </div>
+        <div class="ch-user">@Abzearnadscommunity</div>
+      </div>
+      <a href="https://t.me/Abzearnadscommunity" target="_blank" onclick="openTgLink('https://t.me/Abzearnadscommunity')" class="btn btn-primary btn-sm">اشتراك</a>
+    </div>
+
+    <div id="gateAlert" style="display:none; background:rgba(239,68,68,0.14); border:1px solid rgba(239,68,68,0.35); color:#fca5a5; padding:10px; border-radius:12px; font-size:12px; margin:12px 0; line-height:1.5;"></div>
+
+    <button id="verifyBtn" onclick="verifySubscriptions(true)" class="btn btn-success" style="margin-top:8px;">
+      ✅ تحقّق من الاشتراك الآن
+    </button>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="mainApp" class="container" style="display:none;">
+  <div class="top-bar">
+    <div class="user-pill">
+      <div class="avatar" id="userAvatar">A</div>
+      <div>
+        <div style="font-size:13px;font-weight:700;" id="userName">مستخدم</div>
+        <div style="font-size:11px;color:var(--muted);" id="userIdText">ID: ---</div>
+      </div>
+    </div>
+    <button id="topAdminBtn" onclick="switchTab('admin')" class="btn btn-outline btn-sm" style="display:none;border-color:var(--accent);color:#fbbf24;">
+      🛡️ لوحة الأدمن
+    </button>
+  </div>
+
+  <!-- Balance Card -->
+  <div class="balance-card">
+    <div class="bal-label">رصيدك الحالي الموحّد</div>
+    <div class="bal-amount"><span id="coinBalance">0</span> 🪙</div>
+    <div class="bal-usd">≈ $<span id="usdBalance">0.0000</span> USDT</div>
+    <div class="rate-badge">500,000 عملة = $1.00 • الحد الأدنى للسحب $0.50</div>
+  </div>
+
+  <!-- Tab 1: Earn -->
+  <div id="tab-earn" class="tab-page active">
+    <div class="card">
+      <div class="card-title">
+        <span>📺 مشاهدة الإعلانات</span>
+        <span style="font-size:12px;color:#fbbf24;" id="nextRewardBadge">+20 عملة</span>
+      </div>
+      <div class="card-sub">
+        شاهد الإعلانات واحصل على مكافآت فورية وفق خطة المكافآت اليومية المتدرجة (مشاهداتك اليوم: <strong id="todayAdsCount" style="color:#fff;">0</strong>).
+      </div>
+
+      <div class="tier-grid">
+        <div class="tier-item" id="tier1"><span class="tier-val">+20</span>1–5 إعلان</div>
+        <div class="tier-item" id="tier2"><span class="tier-val">+10</span>6–15 إعلان</div>
+        <div class="tier-item" id="tier3"><span class="tier-val">+5</span>16–30 إعلان</div>
+        <div class="tier-item" id="tier4"><span class="tier-val">+2</span>+31 إعلان</div>
+      </div>
+
+      <button id="watchAdBtn" onclick="watchRewardedAd()" class="btn btn-primary">
+        ▶️ شاهد إعلان الآن (<span id="btnRewardText">+20 عملة</span>)
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🎁 المكافأة اليومية</span>
+        <span style="font-size:12px;color:#34d399;">+20 عملة</span>
+      </div>
+      <div class="card-sub">احصل على هديتك المجانية كل 24 ساعة بضغطة واحدة.</div>
+      <button id="dailyBonusBtn" onclick="claimDailyBonus()" class="btn btn-accent">
+        🎁 استلام المكافأة اليومية (+20 عملة)
       </button>
     </div>
   </div>
 
-  <div class="container">
-    <!-- الهيدر -->
-    <div class="header">
-      <div class="user-info">
-        <div class="avatar" id="userAvatar">A</div>
-        <div>
-          <div class="user-name" id="userName">مستخدم تليجرام</div>
-          <div class="user-id" id="userIdDisplay">ID: ---</div>
-        </div>
+  <!-- Tab 2: Wheel -->
+  <div id="tab-wheel" class="tab-page">
+    <div class="card" style="text-align:center;">
+      <div class="card-title" style="justify-content:center;">🎡 عجلة الحظ اليومية</div>
+      <div class="card-sub">
+        شاهد <strong>5 إعلانات متتابعة</strong> لفتح دورة عجلة الحظ اليومية! جميع الجوائز تُضاف مباشرة إلى رصيد عملاتك الأساسي القابل للسحب.
       </div>
-      <button id="adminTopBtn" class="admin-top-btn" onclick="switchTab('admin')">🛡️ لوحة الأدمن</button>
+
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px;">
+        تقدم فتح العجلة اليوم: <span id="wheelAdsText" style="color:#fbbf24;">0 / 5</span> إعلانات
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="wheelProgressFill" style="width:0%;"></div>
+      </div>
+
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="300" height="300"></canvas>
+      </div>
+
+      <button id="wheelActionBtn" onclick="handleWheelAction()" class="btn btn-accent">
+        📺 شاهد إعلان لفتح العجلة (0/5)
+      </button>
     </div>
+  </div>
 
-    <!-- بطاقة الرصيد الموحد -->
-    <div class="balance-card">
-      <div class="balance-title">رصيدك الموحّد القابل للسحب</div>
-      <div class="balance-amount">
-        <span>🪙</span>
-        <span id="coinBalance">0</span>
-      </div>
-      <div class="balance-usd">≈ $<span id="usdBalance">0.0000</span> USDT</div>
-    </div>
-
-    <!-- تبويب الربح -->
-    <div id="tab-earn" class="tab-section active">
-      <div class="card">
-        <div class="card-title">
-          <span>🎬 مشاهدة الإعلانات</span>
-          <span class="tier-badge" id="currentRewardBadge">+20 عملة / إعلان</span>
-        </div>
-        <p class="card-desc">
-          شاهد الإعلانات واجمع العملات فوراً بدون فترة انتظار. المكافأة اليومية تتدرج حسب نشاطك: أول 5 إعلانات (+20)، ثم (+10)، ثم (+5)، ثم (+2).
-        </p>
-        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
-          <span>مشاهدات اليوم: <strong id="todayAdsCount" style="color:var(--text);">0</strong></span>
-          <span>المستوى الحالي: <strong id="tierLabel" style="color:var(--primary);">الذهبي (+20)</strong></span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="adsProgress" style="width: 0%;"></div></div>
-        <button id="watchAdBtn" class="btn btn-primary" onclick="watchMonetagAd()">
-          ▶️ شاهد إعلان الآن (<span id="btnRewardText">+20</span> عملة)
-        </button>
+  <!-- Tab 3: Friends -->
+  <div id="tab-friends" class="tab-page">
+    <div class="card">
+      <div class="card-title">👥 ادعُ أصدقاءك واربح</div>
+      <div class="card-sub">
+        احصل على <strong style="color:#fbbf24;">+150 عملة</strong> عن كل صديق يدخل عبر رابطك ويُكمل مشاهدة <strong style="color:#34d399;">5 إعلانات</strong> داخل البوت.
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>🎁 المكافأة اليومية</span>
-          <span class="tier-badge">+20 عملة</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+        <div style="background:var(--card-2);padding:12px;border-radius:12px;text-align:center;">
+          <div style="font-size:11px;color:var(--muted);">الأصدقاء المؤهلون</div>
+          <div style="font-size:20px;font-weight:800;color:#34d399;" id="refCount">0</div>
         </div>
-        <p class="card-desc">احصل على هديتك المجانية كل 24 ساعة بضغطة زر واحدة.</p>
-        <button id="dailyBonusBtn" class="btn btn-success" onclick="claimDailyBonus()">
-          🎉 استلام المكافأة اليومية (+20 عملة)
-        </button>
-      </div>
-    </div>
-
-    <!-- تبويب عجلة الحظ -->
-    <div id="tab-wheel" class="tab-section">
-      <div class="card" style="text-align: center;">
-        <div class="card-title" style="justify-content: center;">
-          <span>🎡 عجلة الحظ اليومية (مرة واحدة يومياً)</span>
-        </div>
-        <p class="card-desc">
-          أكمل مشاهدة <strong>5 إعلانات متتابعة</strong> لفتح عجلة الحظ اليومية، وتُضاف الجائزة مباشرة إلى رصيد عملاتك الأساسي القابل للسحب!
-        </p>
-
-        <div style="font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 4px;">
-          تقدم فتح العجلة اليوم: <span id="wheelAdsProgress">0</span> / 5 إعلانات
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="wheelProgressBar" style="width: 0%;"></div></div>
-
-        <div class="wheel-wrapper">
-          <div class="wheel-pointer"></div>
-          <canvas id="wheelCanvas" width="300" height="300"></canvas>
-        </div>
-
-        <button id="wheelActionBtn" class="btn btn-primary" onclick="handleWheelAction()">
-          🎬 شاهد إعلان لفتح العجلة (0/5)
-        </button>
-      </div>
-    </div>
-
-    <!-- تبويب الأصدقاء -->
-    <div id="tab-friends" class="tab-section">
-      <div class="card">
-        <div class="card-title">
-          <span>👥 ادعُ أصدقاءك واربح</span>
-          <span class="tier-badge">+150 عملة / صديق</span>
-        </div>
-        <p class="card-desc">
-          شارك رابط دعوتك مع أصدقائك على تليجرام. يُحتسب الصديق المدعو وتُضاف <strong>+150 عملة</strong> إلى رصيدك فور إكماله مشاهدة <strong>5 إعلانات</strong> داخل البوت!
-        </p>
-
-        <button class="btn btn-accent" onclick="shareToTelegramFriends()" style="margin-bottom: 12px;">
-          ✈️ إرسال دعوة لصديق على تليجرام الآن
-        </button>
-
-        <div class="input-label">أو انسخ رابط إحالتك الخاص:</div>
-        <div class="ref-box">
-          <input type="text" id="refLinkInput" class="ref-input" readonly />
-          <button class="btn btn-outline" style="width: auto; padding: 10px 14px;" onclick="copyRefLink()">نسخ</button>
-        </div>
-
-        <div style="display: flex; gap: 10px; margin-top: 16px;">
-          <div style="flex:1; background:var(--card-2); padding:12px; border-radius:12px; text-align:center;">
-            <div style="font-size:12px; color:var(--muted);">الأصدقاء المؤهلون</div>
-            <div style="font-size:20px; font-weight:800; color:var(--success);" id="qualifiedRefsCount">0</div>
-          </div>
-          <div style="flex:1; background:var(--card-2); padding:12px; border-radius:12px; text-align:center;">
-            <div style="font-size:12px; color:var(--muted);">أرباح الإحالات</div>
-            <div style="font-size:20px; font-weight:800; color:var(--primary);" id="refEarningsTotal">0</div>
-          </div>
+        <div style="background:var(--card-2);padding:12px;border-radius:12px;text-align:center;">
+          <div style="font-size:11px;color:var(--muted);">أرباح الإحالات</div>
+          <div style="font-size:20px;font-weight:800;color:#fbbf24;" id="refEarned">0 🪙</div>
         </div>
       </div>
-    </div>
 
-    <!-- تبويب السحب -->
-    <div id="tab-withdraw" class="tab-section">
-      <div class="card">
-        <div class="card-title">
-          <span>💸 سحب الأرباح</span>
-          <span class="tier-badge">USDT (شبكة TON)</span>
-        </div>
-        <p class="card-desc">
-          سعر الصرف: <strong>500,000 عملة = $1.00 USDT</strong><br/>
-          الحد الأدنى للسحب: <strong>250,000 عملة ($0.50 USDT)</strong>
-        </p>
+      <button onclick="shareInviteToFriends()" class="btn btn-primary" style="margin-bottom:10px;">
+        ✈️ إرسال دعوة لصديق على تليجرام الآن
+      </button>
 
-        <div class="input-group">
-          <label class="input-label">وسيلة السحب المعتمدة</label>
-          <input type="text" class="input-field" value="💎 USDT (شبكة TON)" readonly style="font-weight:700; color:var(--accent);" />
-        </div>
-
-        <div class="input-group">
-          <label class="input-label">عنوان محفظة USDT على شبكة TON (Tonkeeper / Telegram Wallet)</label>
-          <input type="text" id="walletInput" class="input-field" placeholder="أدخل عنوان TON الخاص بك (يبدأ بـ UQ أو EQ)..." />
-        </div>
-
-        <div class="input-group">
-          <label class="input-label">المبلغ المراد سحبه (بالعملات - الحد الأدنى 250,000)</label>
-          <input type="number" id="withdrawAmountInput" class="input-field" placeholder="250000" min="250000" />
-        </div>
-
-        <button class="btn btn-success" onclick="submitWithdrawal()">
-          🚀 إرسال طلب السحب الآن
-        </button>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📜 سجل سحوباتك</span></div>
-        <div id="userWithdrawalsList" style="font-size: 13px; color: var(--muted); text-align: center; padding: 10px 0;">
-          لا توجد طلبات سحب سابقة.
-        </div>
-      </div>
-    </div>
-
-    <!-- تبويب الأدمن -->
-    <div id="tab-admin" class="tab-section">
-      <div class="card" style="border-color: var(--danger);">
-        <div class="card-title">
-          <span>🛡️ لوحة تحكم الأدمن</span>
-          <span class="status-badge status-rejected">مشرف: 5617012889</span>
-        </div>
-        <p class="card-desc">
-          إدارة طلبات السحب الواردة. عند الضغط على <strong>✅ الموافقة</strong> تتحدث حالة الطلب تلقائياً ويُنشَر إثبات السحب في قناة السحوبات <strong>@abzearnabsbotwithdraw</strong> فقط.
-        </p>
-
-        <div id="adminRequestsList">
-          <div style="text-align:center; color:var(--muted); font-size:13px; padding:14px 0;">لا توجد طلبات سحب حالياً.</div>
+      <div class="input-group" style="margin-bottom:0;">
+        <label class="input-label">رابط الإحالة الخاص بك</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="refLinkInput" class="input-field" readonly style="font-size:12px;direction:ltr;" />
+          <button onclick="copyRefLink()" class="btn btn-outline btn-sm">نسخ</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- شريط التنقل السفلي -->
-  <div class="bottom-nav">
-    <div class="nav-item active" data-tab="earn" onclick="switchTab('earn')">
-      <span class="nav-icon">🪙</span>
-      <span>الربح</span>
+  <!-- Tab 4: Withdraw -->
+  <div id="tab-withdraw" class="tab-page">
+    <div class="card">
+      <div class="card-title">💸 سحب الأرباح (USDT • شبكة TON)</div>
+      <div class="card-sub">
+        • وسيلة السحب المعتمدة: <strong>USDT (شبكة TON)</strong> حصراً.<br/>
+        • الحد الأدنى للسحب: <strong>250,000 عملة ($0.50)</strong>.
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">عنوان محفظة USDT على شبكة TON (مثال: Tonkeeper)</label>
+        <input type="text" id="walletInput" class="input-field" placeholder="UQ... أو EQ..." style="direction:ltr;" />
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">الكمية المراد سحبها (الحد الأدنى 250,000 عملة)</label>
+        <input type="number" id="amountInput" class="input-field" placeholder="250000" min="250000" oninput="updateWithdrawPreview()" />
+        <div style="font-size:12px;color:#34d399;margin-top:6px;">
+          المبلغ المستحق: $<span id="withdrawUsdPreview">0.00</span> USDT
+        </div>
+      </div>
+
+      <button onclick="submitWithdraw()" class="btn btn-success">
+        🚀 إرسال طلب السحب الآن
+      </button>
     </div>
-    <div class="nav-item" data-tab="wheel" onclick="switchTab('wheel')">
-      <span class="nav-icon">🎡</span>
-      <span>عجلة الحظ</span>
-    </div>
-    <div class="nav-item" data-tab="friends" onclick="switchTab('friends')">
-      <span class="nav-icon">👥</span>
-      <span>الأصدقاء</span>
-    </div>
-    <div class="nav-item" data-tab="withdraw" onclick="switchTab('withdraw')">
-      <span class="nav-icon">💸</span>
-      <span>السحب</span>
-    </div>
-    <div class="nav-item" id="adminNavBtn" data-tab="admin" onclick="switchTab('admin')">
-      <span class="nav-icon">🛡️</span>
-      <span>الأدمن</span>
+
+    <div class="card">
+      <div class="card-title">📜 سجل طلباتك</div>
+      <div id="userWithdrawList" style="font-size:12px;color:var(--muted);">لا توجد طلبات سحب سابقة.</div>
     </div>
   </div>
 
-  <script>
-    const CONFIG = {
-      BOT_TOKEN: "9056165092:AAG-iK2a-H2zD-8qS9-L4xR7mN1pQ5wV8yZ",
-      BOT_USERNAME: "abz_earn_bot",
-      ADMIN_ID: "5617012889",
-      WITHDRAW_CHANNEL: "@abzearnabsbotwithdraw",
-      COMMUNITY_CHANNEL: "@Abzearnadscommunity",
-      COINS_PER_USD: 500000,
-      MIN_WITHDRAW_COINS: 250000,
-      DAILY_BONUS: 20,
-      REFERRAL_BONUS: 150,
-      WHEEL_SEGMENTS: [10, 15, 20, 30, 25, 35, 40, 5],
-      WHEEL_COLORS: ["#f59e0b", "#3b82f6", "#10b981", "#8b5cf6", "#ec4899", "#06b6d4", "#eab308", "#ef4444"]
-    };
+  <!-- Tab 5: Admin -->
+  <div id="tab-admin" class="tab-page">
+    <div class="card">
+      <div class="card-title">🛡️ لوحة تحكم الأدمن</div>
+      <div class="card-sub">
+        إدارة طلبات السحب الواردة. عند الضغط على <strong>الموافقة</strong>، تتحدث الحالة ويُنشَر إثبات السحب في قناة السحوبات (<code>@abzearnabsbotwithdraw</code>) فقط.
+      </div>
+      <div id="adminRequestsList"></div>
+    </div>
+  </div>
+</div>
 
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" id="bottomNav" style="display:none;">
+  <button class="nav-btn active" data-tab="earn" onclick="switchTab('earn')">
+    <span class="nav-icon">🪙</span>
+    <span>الربح</span>
+  </button>
+  <button class="nav-btn" data-tab="wheel" onclick="switchTab('wheel')">
+    <span class="nav-icon">🎡</span>
+    <span>عجلة الحظ</span>
+  </button>
+  <button class="nav-btn" data-tab="friends" onclick="switchTab('friends')">
+    <span class="nav-icon">👥</span>
+    <span>الأصدقاء</span>
+  </button>
+  <button class="nav-btn" data-tab="withdraw" onclick="switchTab('withdraw')">
+    <span class="nav-icon">💸</span>
+    <span>السحب</span>
+  </button>
+  <button class="nav-btn" id="navAdminBtn" data-tab="admin" onclick="switchTab('admin')" style="display:none;">
+    <span class="nav-icon">🛡️</span>
+    <span>الأدمن</span>
+  </button>
+</nav>
 
-    const tgUser = tg?.initDataUnsafe?.user || { id: "5617012889", first_name: "Admin", username: "aboodbadawy" };
-    const USER_ID = String(tgUser.id);
-    const USER_NAME = tgUser.first_name || "مستخدم";
-    const USER_USERNAME = tgUser.username ? `@${tgUser.username}` : USER_NAME;
-    const IS_ADMIN = (USER_ID === CONFIG.ADMIN_ID);
+<script>
+  const CONFIG = {
+    BOT_TOKEN: "9056165092:AAHwz688295_0s7d1b6W9b2321_03711955",
+    BOT_USERNAME: "abz_earn_bot",
+    ADMIN_ID: 5617012889,
+    CHANNELS: [
+      { id: "@abzearnabsbotwithdraw", name: "قناة إثباتات السحب", el: "stCh1" },
+      { id: "@Abzearnadscommunity", name: "مجموعة المجتمع", el: "stCh2" }
+    ],
+    WITHDRAW_CHANNEL: "@abzearnabsbotwithdraw",
+    COINS_PER_USD: 500000,
+    MIN_WITHDRAW_COINS: 250000,
+    DAILY_BONUS: 20,
+    REFERRAL_BONUS: 150,
+    REFERRAL_REQUIRED_ADS: 5,
+    WHEEL_PRIZES: [10, 15, 20, 30, 25, 35, 40, 5],
+    WHEEL_COLORS: ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#06b6d4", "#ef4444", "#6366f1"]
+  };
 
-    const todayStr = new Date().toISOString().split("T")[0];
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
 
-    let state = JSON.parse(localStorage.getItem("abz_state_v9_" + USER_ID)) || {
-      coins: 0,
-      todayAds: 0,
-      lastAdDate: todayStr,
-      lastDailyDate: "",
-      wheelAdsToday: 0,
-      wheelSpunToday: false,
-      lastWheelDate: todayStr,
-      referrerId: null,
-      refQualifiedSent: false,
-      qualifiedRefs: 0,
-      refEarnings: 0,
-      verified: false
-    };
+  const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {
+    id: 0,
+    first_name: "مستخدم",
+    username: ""
+  };
 
-    if (state.lastAdDate !== todayStr) {
-      state.todayAds = 0;
-      state.lastAdDate = todayStr;
-    }
-    if (state.lastWheelDate !== todayStr) {
-      state.wheelAdsToday = 0;
-      state.wheelSpunToday = false;
-      state.lastWheelDate = todayStr;
-    }
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const STORAGE_KEY = "abz_earn_state_" + (tgUser.id || "guest");
+  const GLOBAL_REQ_KEY = "abz_earn_global_withdrawals";
 
-    // التقاط كود الإحالة عند الدخول لأول مرة
-    const startParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(window.location.search).get("start");
-    if (startParam && startParam.startsWith("ref_") && !state.referrerId) {
-      const refId = startParam.replace("ref_", "");
-      if (refId && refId !== USER_ID) {
-        state.referrerId = refId;
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+    coins: 0,
+    todayDate: todayKey,
+    todayAds: 0,
+    lastDailyDate: "",
+    wheelDate: "",
+    wheelAdsToday: 0,
+    wheelSpunToday: false,
+    invitedBy: "",
+    refRewardPaidToInviter: false,
+    referrals: [],
+    refEarned: 0
+  };
+
+  if (state.todayDate !== todayKey) {
+    state.todayDate = todayKey;
+    state.todayAds = 0;
+  }
+  if (state.wheelDate !== todayKey) {
+    state.wheelDate = todayKey;
+    state.wheelAdsToday = 0;
+    state.wheelSpunToday = false;
+  }
+
+  // Capture referral param
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+    const param = String(tg.initDataUnsafe.start_param);
+    if (param.startsWith("ref_")) {
+      const inviterId = param.replace("ref_", "");
+      if (inviterId && String(inviterId) !== String(tgUser.id) && !state.invitedBy) {
+        state.invitedBy = inviterId;
       }
     }
+  }
 
-    let allWithdrawals = JSON.parse(localStorage.getItem("abz_withdrawals_v9")) || [];
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateUI();
+  }
 
-    function saveState() {
-      localStorage.setItem("abz_state_v9_" + USER_ID, JSON.stringify(state));
-      localStorage.setItem("abz_withdrawals_v9", JSON.stringify(allWithdrawals));
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  function openTgLink(url) {
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(url);
+    } else {
+      window.open(url, "_blank");
     }
+  }
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.innerText = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3200);
-    }
-
-    function getAdRewardAmount(adsWatchedToday) {
-      if (adsWatchedToday < 5) return 20;
-      if (adsWatchedToday < 15) return 10;
-      if (adsWatchedToday < 30) return 5;
-      return 2;
-    }
-
-    function getTierName(adsWatchedToday) {
-      if (adsWatchedToday < 5) return "الذهبي (+20)";
-      if (adsWatchedToday < 15) return "الفضي (+10)";
-      if (adsWatchedToday < 30) return "البرونزي (+5)";
-      return "المستمر (+2)";
-    }
-
-    function updateUI() {
-      document.getElementById("userName").innerText = USER_NAME;
-      document.getElementById("userIdDisplay").innerText = `ID: ${USER_ID}`;
-      document.getElementById("userAvatar").innerText = USER_NAME.charAt(0).toUpperCase();
-
-      // إظهار تبويب الأدمن دائماً للمشرف
-      if (IS_ADMIN) {
-        document.getElementById("adminTopBtn").style.display = "inline-block";
-        document.getElementById("adminNavBtn").style.display = "flex";
-      } else {
-        document.getElementById("adminTopBtn").style.display = "none";
-        document.getElementById("adminNavBtn").style.display = "none";
+  // STRICT SUBSCRIPTION VERIFICATION
+  async function checkSingleChannel(chatId, userId) {
+    try {
+      const url = `https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(chatId)}&user_id=${userId}`;
+      const res = await fetch(url, { cache: "no-store" });
+      const data = await res.json();
+      if (!data.ok || !data.result) {
+        return { ok: false, reason: data.description || "api_error" };
       }
+      const status = data.result.status;
+      const isMember = ["member", "administrator", "creator"].includes(status);
+      return { ok: isMember, status };
+    } catch (e) {
+      return { ok: false, reason: "network_error" };
+    }
+  }
 
-      document.getElementById("coinBalance").innerText = state.coins.toLocaleString();
-      const usdVal = (state.coins / CONFIG.COINS_PER_USD).toFixed(4);
-      document.getElementById("usdBalance").innerText = usdVal;
+  async function verifySubscriptions(userClicked = false) {
+    const btn = document.getElementById("verifyBtn");
+    const alertBox = document.getElementById("gateAlert");
+    btn.disabled = true;
+    btn.textContent = "⏳ جاري التحقق الفعلي من اشتراكك...";
+    alertBox.style.display = "none";
 
-      const nextReward = getAdRewardAmount(state.todayAds);
-      document.getElementById("currentRewardBadge").innerText = `+${nextReward} عملة / إعلان`;
-      document.getElementById("btnRewardText").innerText = `+${nextReward}`;
-      document.getElementById("todayAdsCount").innerText = state.todayAds;
-      document.getElementById("tierLabel").innerText = getTierName(state.todayAds);
-      const prog = Math.min((state.todayAds / 30) * 100, 100);
-      document.getElementById("adsProgress").style.width = `${prog}%`;
-
-      const dailyBtn = document.getElementById("dailyBonusBtn");
-      if (state.lastDailyDate === todayStr) {
-        dailyBtn.disabled = true;
-        dailyBtn.innerText = "✅ تم استلام مكافأة اليوم (عد غداً)";
-      } else {
-        dailyBtn.disabled = false;
-        dailyBtn.innerText = "🎉 استلام المكافأة اليومية (+20 عملة)";
-      }
-
-      // تحديث عجلة الحظ
-      document.getElementById("wheelAdsProgress").innerText = Math.min(state.wheelAdsToday, 5);
-      document.getElementById("wheelProgressBar").style.width = `${Math.min((state.wheelAdsToday / 5) * 100, 100)}%`;
-      const wheelBtn = document.getElementById("wheelActionBtn");
-      if (state.wheelSpunToday) {
-        wheelBtn.disabled = true;
-        wheelBtn.innerText = "✅ لقد أدرت العجلة اليوم (عد غداً)";
-      } else if (state.wheelAdsToday >= 5) {
-        wheelBtn.disabled = false;
-        wheelBtn.innerText = "🎡 أدر عجلة الحظ الآن واربح عملات!";
-      } else {
-        wheelBtn.disabled = false;
-        wheelBtn.innerText = `🎬 شاهد إعلان لفتح العجلة (${state.wheelAdsToday}/5)`;
-      }
-
-      // تحديث الإحالات
-      const refUrl = `https://t.me/${CONFIG.BOT_USERNAME}?start=ref_${USER_ID}`;
-      document.getElementById("refLinkInput").value = refUrl;
-      document.getElementById("qualifiedRefsCount").innerText = state.qualifiedRefs;
-      document.getElementById("refEarningsTotal").innerText = state.refEarnings;
-
-      renderWithdrawals();
-      if (state.verified || IS_ADMIN) {
-        document.getElementById("gateOverlay").style.display = "none";
-      }
+    // Must have a real Telegram User ID (Admin bypass allowed only for ADMIN_ID)
+    if (!tgUser || !tgUser.id) {
+      btn.disabled = false;
+      btn.textContent = "✅ تحقّق من الاشتراك الآن";
+      alertBox.style.display = "block";
+      alertBox.innerHTML = "⚠️ يرجى فتح التطبيق من داخل تطبيق تليجرام الرسمي عبر البوت <strong>@" + CONFIG.BOT_USERNAME + "</strong> للتحقق من اشتراكك.";
+      return;
     }
 
-    async function verifyMembership() {
-      const btn = document.getElementById("verifyBtn");
-      btn.disabled = true;
-      btn.innerText = "⏳ جاري التحقق...";
-      setTimeout(() => {
-        state.verified = true;
-        saveState();
-        document.getElementById("gateOverlay").style.display = "none";
-        showToast("✅ تم التحقق بنجاح! أهلاً بك في ABZ Earn");
-        initInAppAds();
-      }, 600);
+    if (Number(tgUser.id) === Number(CONFIG.ADMIN_ID)) {
+      unlockApp();
+      return;
     }
 
-    function initInAppAds() {
-      try {
-        if (typeof window.show_12383960 === "function") {
-          window.show_12383960({
-            type: "inApp",
-            inAppSettings: {
-              frequency: 2,
-              capping: 0.1,
-              interval: 30,
-              timeout: 15,
-              everyPage: false
-            }
-          });
-        }
-      } catch (e) {}
+    const r1 = await checkSingleChannel(CONFIG.CHANNELS[0].id, tgUser.id);
+    const r2 = await checkSingleChannel(CONFIG.CHANNELS[1].id, tgUser.id);
+
+    const el1 = document.getElementById("stCh1");
+    const el2 = document.getElementById("stCh2");
+
+    el1.textContent = r1.ok ? "مشترك ✓" : "غير مشترك";
+    el1.className = "ch-status " + (r1.ok ? "st-ok" : "st-no");
+
+    el2.textContent = r2.ok ? "مشترك ✓" : "غير مشترك";
+    el2.className = "ch-status " + (r2.ok ? "st-ok" : "st-no");
+
+    btn.disabled = false;
+    btn.textContent = "✅ تحقّق من الاشتراك الآن";
+
+    if (r1.ok && r2.ok) {
+      unlockApp();
+      if (userClicked) showToast("✅ تم التحقق بنجاح! أهلاً بك");
+    } else {
+      alertBox.style.display = "block";
+      let missing = [];
+      if (!r1.ok) missing.push(CONFIG.CHANNELS[0].name + " (" + CONFIG.CHANNELS[0].id + ")");
+      if (!r2.ok) missing.push(CONFIG.CHANNELS[1].name + " (" + CONFIG.CHANNELS[1].id + ")");
+      alertBox.innerHTML = "❌ <strong>عذراً، لم يتم التحقق من اشتراكك في:</strong><br/>• " + missing.join("<br/>• ") + "<br/>اشترك أولاً ثم اضغط زر التحقق.";
+      if (userClicked) showToast("❌ يجب الاشتراك في القناة والمجموعة أولاً!");
     }
+  }
 
-    function triggerMonetagRewarded(onSuccess) {
-      if (typeof window.show_12383960 !== "function") {
-        showToast("⚠️ جاري تحميل الإعلان، حاول بعد ثانيتين...");
-        return;
-      }
-      window.show_12383960()
-        .then(() => {
-          onSuccess();
-        })
-        .catch(() => {
-          showToast("❌ لم يكتمل الإعلان أو لا يتوفر إعلان حالياً.");
-        });
-    }
+  function unlockApp() {
+    document.getElementById("subGate").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+    document.getElementById("bottomNav").style.display = "flex";
+    initAppUI();
+  }
 
-    function watchMonetagAd() {
-      const btn = document.getElementById("watchAdBtn");
-      btn.disabled = true;
-      triggerMonetagRewarded(() => {
-        const reward = getAdRewardAmount(state.todayAds);
-        state.coins += reward;
-        state.todayAds += 1;
-        checkReferralQualification();
-        saveState();
-        updateUI();
-        showToast(`🎉 رائع! حصلت على +${reward} عملة`);
-        btn.disabled = false;
-      });
-      setTimeout(() => { btn.disabled = false; }, 2500);
-    }
+  function initAppUI() {
+    const name = tgUser.first_name || "مستخدم";
+    document.getElementById("userName").textContent = name;
+    document.getElementById("userAvatar").textContent = name.charAt(0).toUpperCase();
+    document.getElementById("userIdText").textContent = "ID: " + (tgUser.id || "0");
 
-    function checkReferralQualification() {
-      // احتساب الصديق المدعو بعد إكماله 5 إعلانات
-      if (state.referrerId && !state.refQualifiedSent && state.todayAds >= 5) {
-        state.refQualifiedSent = true;
-        // تحديث بيانات الداعي محلياً إن وجدت وإرسال إشعار له عبر البوت
-        const refDataKey = "abz_state_v9_" + state.referrerId;
-        const refData = JSON.parse(localStorage.getItem(refDataKey));
-        if (refData) {
-          refData.coins = (refData.coins || 0) + CONFIG.REFERRAL_BONUS;
-          refData.qualifiedRefs = (refData.qualifiedRefs || 0) + 1;
-          refData.refEarnings = (refData.refEarnings || 0) + CONFIG.REFERRAL_BONUS;
-          localStorage.setItem(refDataKey, JSON.stringify(refData));
-        }
-        sendTelegramMessage(
-          state.referrerId,
-          `🎉 <b>مبروك! إحالة مؤهلة جديدة</b>
+    const refLink = `https://t.me/${CONFIG.BOT_USERNAME}?start=ref_${tgUser.id || 0}`;
+    document.getElementById("refLinkInput").value = refLink;
 
-أكمل صديقك (<code>${USER_ID}</code>) مشاهدة 5 إعلانات بنجاح، وتمت إضافة <b>+${CONFIG.REFERRAL_BONUS} عملة</b> إلى رصيدك!`
-        );
-      }
-    }
-
-    function claimDailyBonus() {
-      if (state.lastDailyDate === todayStr) return;
-      state.coins += CONFIG.DAILY_BONUS;
-      state.lastDailyDate = todayStr;
-      saveState();
-      updateUI();
-      showToast(`🎁 تم استلام +${CONFIG.DAILY_BONUS} عملة مكافأة يومية!`);
-    }
-
-    // رسم عجلة الحظ
-    let currentWheelAngle = 0;
-    let isSpinning = false;
-
-    function drawWheel() {
-      const canvas = document.getElementById("wheelCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const segments = CONFIG.WHEEL_SEGMENTS;
-      const colors = CONFIG.WHEEL_COLORS;
-      const arc = (2 * Math.PI) / segments.length;
-      const cx = 150, cy = 150, r = 145;
-
-      ctx.clearRect(0, 0, 300, 300);
-      for (let i = 0; i < segments.length; i++) {
-        const angle = i * arc - Math.PI / 2;
-        ctx.beginPath();
-        ctx.fillStyle = colors[i % colors.length];
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, r, angle, angle + arc);
-        ctx.lineTo(cx, cy);
-        ctx.fill();
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle + arc / 2);
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 18px sans-serif";
-        ctx.fillText(`${segments[i]} 🪙`, r - 18, 6);
-        ctx.restore();
-      }
-    }
-
-    function handleWheelAction() {
-      if (state.wheelSpunToday || isSpinning) return;
-
-      if (state.wheelAdsToday < 5) {
-        triggerMonetagRewarded(() => {
-          state.wheelAdsToday += 1;
-          saveState();
-          updateUI();
-          if (state.wheelAdsToday >= 5) {
-            showToast("🎡 اكتملت الـ 5 إعلانات! العجلة جاهزة للتدوير الآن!");
-          } else {
-            showToast(`✅ تم احتساب إعلان (${state.wheelAdsToday}/5) لفتح العجلة`);
-          }
-        });
-      } else {
-        spinWheelNow();
-      }
-    }
-
-    function spinWheelNow() {
-      isSpinning = true;
-      const btn = document.getElementById("wheelActionBtn");
-      btn.disabled = true;
-
-      const segments = CONFIG.WHEEL_SEGMENTS;
-      const winIndex = Math.floor(Math.random() * segments.length);
-      const winCoins = segments[winIndex];
-
-      const segDeg = 360 / segments.length;
-      const targetDeg = 360 * 6 + (360 - (winIndex * segDeg + segDeg / 2));
-      currentWheelAngle += targetDeg;
-
-      const canvas = document.getElementById("wheelCanvas");
-      canvas.style.transform = `rotate(${currentWheelAngle}deg)`;
-
-      setTimeout(() => {
-        isSpinning = false;
-        state.wheelSpunToday = true;
-        state.coins += winCoins; // إضافة الجائزة مباشرة إلى عملات التطبيق الموحدة
-        saveState();
-        updateUI();
-        showToast(`🎊 مبروك! ربحت +${winCoins} عملة وأُضيفت لرصيدك!`);
-      }, 4100);
-    }
-
-    // مشاركة الدعوة مباشرة مع قائمة أصدقاء تليجرام
-    function shareToTelegramFriends() {
-      const refUrl = `https://t.me/${CONFIG.BOT_USERNAME}?start=ref_${USER_ID}`;
-      const shareText = encodeURIComponent("💰 اربح عملات USDT مجاناً من مشاهدة الإعلانات وعجلة الحظ اليومية في بوت ABZ Earn! سجل الآن من رابطي:");
-      const tgShareLink = `https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${shareText}`;
-      if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(tgShareLink);
-      } else {
-        window.open(tgShareLink, "_blank");
-      }
-    }
-
-    function copyRefLink() {
-      const inp = document.getElementById("refLinkInput");
-      inp.select();
-      navigator.clipboard?.writeText(inp.value);
-      showToast("📋 تم نسخ رابط الإحالة!");
-    }
-
-    async function sendTelegramMessage(chatId, text, replyMarkup = null) {
-      try {
-        const payload = {
-          chat_id: chatId,
-          text: text,
-          parse_mode: "HTML",
-          disable_web_page_preview: true
-        };
-        if (replyMarkup) payload.reply_markup = replyMarkup;
-        await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {}
-    }
-
-    async function submitWithdrawal() {
-      const wallet = document.getElementById("walletInput").value.trim();
-      const amountCoins = parseInt(document.getElementById("withdrawAmountInput").value, 10);
-
-      if (!wallet || wallet.length < 15) {
-        showToast("⚠️ يرجى إدخال عنوان محفظة TON صحيح.");
-        return;
-      }
-      if (isNaN(amountCoins) || amountCoins < CONFIG.MIN_WITHDRAW_COINS) {
-        showToast(`⚠️ الحد الأدنى للسحب هو ${CONFIG.MIN_WITHDRAW_COINS.toLocaleString()} عملة.`);
-        return;
-      }
-      if (amountCoins > state.coins) {
-        showToast("❌ رصيدك الحالي غير كافٍ لإتمام هذا السحب.");
-        return;
-      }
-
-      const usdValue = (amountCoins / CONFIG.COINS_PER_USD).toFixed(2);
-      state.coins -= amountCoins;
-
-      const reqObj = {
-        id: "WD-" + Date.now().toString().slice(-6),
-        userId: USER_ID,
-        userName: USER_NAME,
-        userUsername: USER_USERNAME,
-        currency: "USDT (شبكة TON)",
-        wallet: wallet,
-        coins: amountCoins,
-        usd: usdValue,
-        status: "pending",
-        date: new Date().toLocaleString("ar-EG")
-      };
-
-      allWithdrawals.unshift(reqObj);
-      saveState();
-      updateUI();
-
-      const adminMsg =
-        `🔔 <b>طلب سحب جديد (#${reqObj.id})</b>
-
-` +
-        `👤 <b>المستخدم:</b> ${reqObj.userName} (${reqObj.userUsername})
-` +
-        `🆔 <b>المعرّف:</b> <code>${reqObj.userId}</code>
-` +
-        `💎 <b>العملة:</b> ${reqObj.currency}
-` +
-        `💵 <b>القيمة:</b> $${reqObj.usd} (${reqObj.coins.toLocaleString()} عملة)
-` +
-        `🏦 <b>المحفظة:</b> <code>${reqObj.wallet}</code>`;
-
-      await sendTelegramMessage(CONFIG.ADMIN_ID, adminMsg);
-      showToast("✅ تم إرسال طلب السحب بنجاح وبانتظار موافقة الأدمن!");
-      document.getElementById("withdrawAmountInput").value = "";
-    }
-
-    async function processAdminRequest(reqId, action) {
-      const req = allWithdrawals.find(r => r.id === reqId);
-      if (!req || req.status !== "pending") return;
-
-      if (action === "approve") {
-        req.status = "approved";
-        saveState();
-        updateUI();
-
-        // إشعار المستخدم
-        await sendTelegramMessage(
-          req.userId,
-          `✅ <b>تمت الموافقة على طلب السحب الخاص بك (#${req.id})!</b>
-
-💎 <b>العملة:</b> ${req.currency}
-💵 <b>القيمة:</b> $${req.usd}
-تم إرسال المبلغ إلى محفظتك بنجاح.`
-        );
-
-        // نشر إثبات السحب في قناة السحوبات فقط مع فصل العملة عن القيمة
-        const channelProof =
-          `✅ <b>تم دفع سحب جديد بنجاح!</b>
-
-` +
-          `👤 <b>المستخدم:</b> ${req.userName}
-` +
-          `💎 <b>العملة:</b> ${req.currency}
-` +
-          `💵 <b>القيمة:</b> $${req.usd}
-` +
-          `🏦 <b>المحفظة:</b> <code>${req.wallet.slice(0, 6)}...${req.wallet.slice(-6)}</code>
-
-` +
-          `🤖 <b>ابدأ الربح الآن:</b> @${CONFIG.BOT_USERNAME}`;
-
-        await sendTelegramMessage(CONFIG.WITHDRAW_CHANNEL, channelProof);
-        showToast("✅ تمت الموافقة ونُشر الإثبات في قناة السحوبات!");
-      } else {
-        req.status = "rejected";
-        // إعادة العملات للمستخدم إذا كان حسابه محلياً
-        const uKey = "abz_state_v9_" + req.userId;
-        const uData = JSON.parse(localStorage.getItem(uKey));
-        if (uData) {
-          uData.coins = (uData.coins || 0) + req.coins;
-          localStorage.setItem(uKey, JSON.stringify(uData));
-        }
-        if (req.userId === USER_ID) {
-          state.coins += req.coins;
-        }
-        saveState();
-        updateUI();
-
-        await sendTelegramMessage(
-          req.userId,
-          `❌ <b>تم رفض طلب السحب (#${req.id})</b>
-
-تمت إعادة <b>${req.coins.toLocaleString()} عملة</b> إلى رصيدك. يرجى التأكد من صحة عنوان محفظة TON والمحاولة مرة أخرى.`
-        );
-        showToast("❌ تم رفض الطلب وإعادة الرصيد للمستخدم.");
-      }
-    }
-
-    function renderWithdrawals() {
-      const userListEl = document.getElementById("userWithdrawalsList");
-      const myReqs = allWithdrawals.filter(r => r.userId === USER_ID);
-      if (myReqs.length === 0) {
-        userListEl.innerHTML = "لا توجد طلبات سحب سابقة.";
-      } else {
-        userListEl.innerHTML = myReqs.map(r => {
-          const stText = r.status === "approved" ? "✅ تمت الموافقة" : (r.status === "rejected" ? "❌ مرفوض" : "⏳ قيد المراجعة");
-          const stClass = r.status === "approved" ? "status-approved" : (r.status === "rejected" ? "status-rejected" : "status-pending");
-          return `
-            <div class="req-item" style="text-align:right;">
-              <div class="req-row">
-                <strong>#${r.id} - $${r.usd}</strong>
-                <span class="status-badge ${stClass}">${stText}</span>
-              </div>
-              <div style="font-size:12px; color:var(--muted);">💎 العملة: ${r.currency} • ${r.coins.toLocaleString()} عملة</div>
-              <div style="font-size:11px; color:var(--muted); margin-top:4px; direction:ltr; text-align:left;">${r.wallet}</div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      if (IS_ADMIN) {
-        const adminListEl = document.getElementById("adminRequestsList");
-        if (allWithdrawals.length === 0) {
-          adminListEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:13px; padding:14px 0;">لا توجد طلبات سحب حالياً.</div>`;
-        } else {
-          adminListEl.innerHTML = allWithdrawals.map(r => {
-            const stText = r.status === "approved" ? "✅ تمت الموافقة" : (r.status === "rejected" ? "❌ مرفوض" : "⏳ بانتظار القرار");
-            const stClass = r.status === "approved" ? "status-approved" : (r.status === "rejected" ? "status-rejected" : "status-pending");
-            const actionButtons = r.status === "pending" ? `
-              <div style="display:flex; gap:8px; margin-top:10px;">
-                <button class="btn btn-success" style="padding:10px; font-size:13px;" onclick="processAdminRequest('${r.id}', 'approve')">✅ الموافقة</button>
-                <button class="btn btn-danger" style="padding:10px; font-size:13px;" onclick="processAdminRequest('${r.id}', 'reject')">❌ الرفض</button>
-              </div>
-            ` : "";
-            return `
-              <div class="req-item">
-                <div class="req-row">
-                  <strong>👤 ${r.userName} (${r.userId})</strong>
-                  <span class="status-badge ${stClass}">${stText}</span>
-                </div>
-                <div style="font-size:13px; margin-bottom:4px;">💎 <strong>العملة:</strong> ${r.currency}</div>
-                <div style="font-size:13px; margin-bottom:4px;">💵 <strong>القيمة:</strong> $${r.usd} (${r.coins.toLocaleString()} عملة)</div>
-                <div style="font-size:12px; color:var(--accent); word-break:break-all; direction:ltr; text-align:left;">🏦 ${r.wallet}</div>
-                ${actionButtons}
-              </div>
-            `;
-          }).join("");
-        }
-      }
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      document.getElementById("tab-" + tabName)?.classList.add("active");
-      document.querySelector(`.nav-item[data-tab="${tabName}"]`)?.classList.add("active");
-      if (tabName === "wheel") drawWheel();
-      if (tabName === "admin") renderWithdrawals();
+    if (Number(tgUser.id) === Number(CONFIG.ADMIN_ID)) {
+      document.getElementById("navAdminBtn").style.display = "flex";
+      document.getElementById("topAdminBtn").style.display = "inline-flex";
     }
 
     drawWheel();
     updateUI();
-  </script>
+  }
+
+  function getCurrentAdReward() {
+    const nextNum = state.todayAds + 1;
+    if (nextNum <= 5) return 20;
+    if (nextNum <= 15) return 10;
+    if (nextNum <= 30) return 5;
+    return 2;
+  }
+
+  function updateUI() {
+    document.getElementById("coinBalance").textContent = state.coins.toLocaleString();
+    document.getElementById("usdBalance").textContent = (state.coins / CONFIG.COINS_PER_USD).toFixed(4);
+    document.getElementById("todayAdsCount").textContent = state.todayAds;
+
+    const reward = getCurrentAdReward();
+    document.getElementById("nextRewardBadge").textContent = "+" + reward + " عملة";
+    document.getElementById("btnRewardText").textContent = "+" + reward + " عملة";
+
+    ["tier1", "tier2", "tier3", "tier4"].forEach(id => document.getElementById(id).classList.remove("active"));
+    if (state.todayAds < 5) document.getElementById("tier1").classList.add("active");
+    else if (state.todayAds < 15) document.getElementById("tier2").classList.add("active");
+    else if (state.todayAds < 30) document.getElementById("tier3").classList.add("active");
+    else document.getElementById("tier4").classList.add("active");
+
+    // Daily bonus button
+    const dailyBtn = document.getElementById("dailyBonusBtn");
+    if (state.lastDailyDate === todayKey) {
+      dailyBtn.disabled = true;
+      dailyBtn.style.opacity = "0.55";
+      dailyBtn.textContent = "✅ تم استلام مكافأة اليوم (عد غداً)";
+    } else {
+      dailyBtn.disabled = false;
+      dailyBtn.style.opacity = "1";
+      dailyBtn.textContent = "🎁 استلام المكافأة اليومية (+20 عملة)";
+    }
+
+    // Wheel progress
+    const wAds = Math.min(state.wheelAdsToday, 5);
+    document.getElementById("wheelAdsText").textContent = `${wAds} / 5`;
+    document.getElementById("wheelProgressFill").style.width = `${(wAds / 5) * 100}%`;
+    const wBtn = document.getElementById("wheelActionBtn");
+    if (state.wheelSpunToday) {
+      wBtn.disabled = true;
+      wBtn.style.opacity = "0.55";
+      wBtn.textContent = "✅ تم تدوير العجلة اليوم (تتجدد غداً)";
+    } else if (wAds >= 5) {
+      wBtn.disabled = false;
+      wBtn.style.opacity = "1";
+      wBtn.textContent = "🎡 أدر عجلة الحظ الآن!";
+    } else {
+      wBtn.disabled = false;
+      wBtn.style.opacity = "1";
+      wBtn.textContent = `📺 شاهد إعلان لفتح العجلة (${wAds}/5)`;
+    }
+
+    // Referrals
+    document.getElementById("refCount").textContent = state.referrals.length;
+    document.getElementById("refEarned").textContent = state.refEarned.toLocaleString() + " 🪙";
+
+    renderWithdrawals();
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + tabName).classList.add("active");
+    const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+    if (navBtn) navBtn.classList.add("active");
+    if (tabName === "admin") renderAdminRequests();
+  }
+
+  // Monetag Ad Execution
+  function runMonetagAd(onComplete) {
+    if (typeof window.show_12383960 === "function") {
+      window.show_12383960().then(() => {
+        onComplete();
+      }).catch(() => {
+        showToast("⚠️ لم يكتمل الإعلان أو لا يتوفر إعلان حالياً، حاول مرة أخرى.");
+      });
+    } else {
+      showToast("⏳ جاري تجهيز مشغل الإعلانات، حاول بعد ثوانٍ...");
+    }
+  }
+
+  function watchRewardedAd() {
+    const btn = document.getElementById("watchAdBtn");
+    btn.disabled = true;
+    runMonetagAd(() => {
+      const reward = getCurrentAdReward();
+      state.coins += reward;
+      state.todayAds += 1;
+      if (!state.wheelSpunToday && state.wheelAdsToday < 5) {
+        state.wheelAdsToday += 1;
+      }
+      checkReferralCompletion();
+      saveState();
+      showToast(`🎉 مبروك! حصلت على +${reward} عملة`);
+      btn.disabled = false;
+    });
+    setTimeout(() => { btn.disabled = false; }, 3000);
+  }
+
+  async function checkReferralCompletion() {
+    if (state.invitedBy && !state.refRewardPaidToInviter && state.todayAds >= CONFIG.REFERRAL_REQUIRED_ADS) {
+      state.refRewardPaidToInviter = true;
+      const msg = `🎉 مبروك! أكمل صديقك المدعو (${tgUser.first_name || tgUser.id}) مشاهدة 5 إعلانات وتم احتساب مكافأة الإحالة (+${CONFIG.REFERRAL_BONUS} عملة)!`;
+      try {
+        await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: state.invitedBy, text: msg })
+        });
+      } catch (e) {}
+    }
+  }
+
+  function claimDailyBonus() {
+    if (state.lastDailyDate === todayKey) return;
+    state.lastDailyDate = todayKey;
+    state.coins += CONFIG.DAILY_BONUS;
+    saveState();
+    showToast(`🎁 تم استلام +${CONFIG.DAILY_BONUS} عملة بنجاح!`);
+  }
+
+  // Wheel Logic
+  let currentRotation = 0;
+  let isSpinning = false;
+
+  function drawWheel() {
+    const canvas = document.getElementById("wheelCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const prizes = CONFIG.WHEEL_PRIZES;
+    const colors = CONFIG.WHEEL_COLORS;
+    const arc = (2 * Math.PI) / prizes.length;
+    const cx = 150, cy = 150, r = 145;
+
+    ctx.clearRect(0, 0, 300, 300);
+    for (let i = 0; i < prizes.length; i++) {
+      const angle = i * arc - Math.PI / 2;
+      ctx.beginPath();
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, angle, angle + arc);
+      ctx.lineTo(cx, cy);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle + arc / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText(prizes[i] + " 🪙", r - 18, 6);
+      ctx.restore();
+    }
+  }
+
+  function handleWheelAction() {
+    if (state.wheelSpunToday || isSpinning) return;
+    if (state.wheelAdsToday < 5) {
+      runMonetagAd(() => {
+        state.wheelAdsToday += 1;
+        state.todayAds += 1;
+        const adReward = getCurrentAdReward();
+        state.coins += adReward;
+        checkReferralCompletion();
+        saveState();
+        showToast(`✅ إعلان ${state.wheelAdsToday}/5 مكتمل (+${adReward} عملة)`);
+      });
+      return;
+    }
+
+    isSpinning = true;
+    const prizes = CONFIG.WHEEL_PRIZES;
+    const winIdx = Math.floor(Math.random() * prizes.length);
+    const sliceDeg = 360 / prizes.length;
+    const targetDeg = 360 * 5 + (360 - (winIdx * sliceDeg + sliceDeg / 2));
+    currentRotation += targetDeg;
+
+    const canvas = document.getElementById("wheelCanvas");
+    canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+    setTimeout(() => {
+      const wonCoins = prizes[winIdx];
+      state.coins += wonCoins;
+      state.wheelSpunToday = true;
+      isSpinning = false;
+      saveState();
+      showToast(`🎉 رائع! ربحت ${wonCoins} عملة وأُضيفت لرصيدك!`);
+    }, 4300);
+  }
+
+  // Friends Invite
+  function shareInviteToFriends() {
+    const refLink = `https://t.me/${CONFIG.BOT_USERNAME}?start=ref_${tgUser.id || 0}`;
+    const text = "💰 اربح عملات رقمية USDT مجاناً من مشاهدة الإعلانات وعجلة الحظ اليومية! انضم الآن عبر رابطي:";
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(text)}`;
+    openTgLink(shareUrl);
+  }
+
+  function copyRefLink() {
+    const input = document.getElementById("refLinkInput");
+    input.select();
+    navigator.clipboard?.writeText(input.value);
+    showToast("📋 تم نسخ رابط الإحالة!");
+  }
+
+  // Withdrawals
+  function updateWithdrawPreview() {
+    const val = Number(document.getElementById("amountInput").value || 0);
+    document.getElementById("withdrawUsdPreview").textContent = (val / CONFIG.COINS_PER_USD).toFixed(2);
+  }
+
+  function getGlobalWithdrawals() {
+    return JSON.parse(localStorage.getItem(GLOBAL_REQ_KEY) || "[]");
+  }
+
+  function saveGlobalWithdrawals(list) {
+    localStorage.setItem(GLOBAL_REQ_KEY, JSON.stringify(list));
+  }
+
+  async function submitWithdraw() {
+    const wallet = document.getElementById("walletInput").value.trim();
+    const amount = Number(document.getElementById("amountInput").value || 0);
+
+    if (!wallet || wallet.length < 15) {
+      showToast("⚠️ يرجى إدخال عنوان محفظة USDT (شبكة TON) صحيح.");
+      return;
+    }
+    if (amount < CONFIG.MIN_WITHDRAW_COINS) {
+      showToast("⚠️ الحد الأدنى للسحب هو 250,000 عملة ($0.50).");
+      return;
+    }
+    if (amount > state.coins) {
+      showToast("⚠️ رصيدك غير كافٍ لإتمام هذا السحب.");
+      return;
+    }
+
+    const usdVal = (amount / CONFIG.COINS_PER_USD).toFixed(2);
+    state.coins -= amount;
+    saveState();
+
+    const req = {
+      id: "WD-" + Date.now().toString().slice(-6),
+      userId: tgUser.id,
+      userName: tgUser.first_name || "مستخدم",
+      username: tgUser.username ? "@" + tgUser.username : "بدون معرف",
+      currency: "USDT (شبكة TON)",
+      wallet,
+      coins: amount,
+      usd: usdVal,
+      status: "pending",
+      date: new Date().toLocaleString("ar-EG")
+    };
+
+    const list = getGlobalWithdrawals();
+    list.unshift(req);
+    saveGlobalWithdrawals(list);
+
+    document.getElementById("amountInput").value = "";
+    updateWithdrawPreview();
+    renderWithdrawals();
+    showToast("✅ تم إرسال طلب السحب بنجاح!");
+
+    // Notify Admin via Telegram Bot
+    const adminMsg =
+      `🔔 طلب سحب جديد (${req.id})
+
+` +
+      `👤 المستخدم: ${req.userName} (${req.username})
+` +
+      `🆔 الآيدي: ${req.userId}
+` +
+      `💎 العملة: ${req.currency}
+` +
+      `💵 القيمة: $${req.usd}
+` +
+      `🪙 النقاط: ${req.coins.toLocaleString()}
+` +
+      `👛 المحفظة:
+${req.wallet}`;
+
+    try {
+      await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: CONFIG.ADMIN_ID,
+          text: adminMsg
+        })
+      });
+    } catch (e) {}
+  }
+
+  function renderWithdrawals() {
+    const container = document.getElementById("userWithdrawList");
+    const myList = getGlobalWithdrawals().filter(r => String(r.userId) === String(tgUser.id));
+    if (!myList.length) {
+      container.innerHTML = "لا توجد طلبات سحب سابقة.";
+      return;
+    }
+    container.innerHTML = myList.map(r => {
+      const badgeClass = r.status === "approved" ? "badge-approved" : r.status === "rejected" ? "badge-rejected" : "badge-pending";
+      const statusText = r.status === "approved" ? "تمت الموافقة ✅" : r.status === "rejected" ? "مرفوض ❌" : "قيد المراجعة ⏳";
+      return `
+        <div class="req-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <strong>${r.id}</strong>
+            <span class="badge ${badgeClass}">${statusText}</span>
+          </div>
+          <div>💎 العملة: <strong>${r.currency}</strong></div>
+          <div>💵 القيمة: <strong>$${r.usd}</strong> (${r.coins.toLocaleString()} عملة)</div>
+          <div style="color:var(--muted);font-size:11px;margin-top:4px;word-break:break-all;">👛 ${r.wallet}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderAdminRequests() {
+    const container = document.getElementById("adminRequestsList");
+    const list = getGlobalWithdrawals();
+    if (!list.length) {
+      container.innerHTML = `<div style="color:var(--muted);font-size:13px;">لا توجد طلبات سحب مسجلة حالياً.</div>`;
+      return;
+    }
+    container.innerHTML = list.map((r, idx) => {
+      const badgeClass = r.status === "approved" ? "badge-approved" : r.status === "rejected" ? "badge-rejected" : "badge-pending";
+      const statusText = r.status === "approved" ? "تمت الموافقة ✅" : r.status === "rejected" ? "مرفوض ❌" : "قيد المراجعة ⏳";
+      const actions = r.status === "pending" ? `
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button onclick="processAdminRequest(${idx}, 'approved')" class="btn btn-success btn-sm" style="flex:1;">✅ الموافقة</button>
+          <button onclick="processAdminRequest(${idx}, 'rejected')" class="btn btn-danger btn-sm" style="flex:1;">❌ الرفض</button>
+        </div>
+      ` : "";
+      return `
+        <div class="req-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <strong>${r.userName} (${r.userId})</strong>
+            <span class="badge ${badgeClass}">${statusText}</span>
+          </div>
+          <div>💎 العملة: <strong>${r.currency}</strong></div>
+          <div>💵 القيمة: <strong>$${r.usd}</strong> (${r.coins.toLocaleString()} عملة)</div>
+          <div style="color:var(--muted);font-size:11px;margin-top:4px;word-break:break-all;">👛 ${r.wallet}</div>
+          ${actions}
+        </div>
+      `;
+    }).join("");
+  }
+
+  async function processAdminRequest(idx, action) {
+    const list = getGlobalWithdrawals();
+    const req = list[idx];
+    if (!req || req.status !== "pending") return;
+
+    req.status = action;
+    saveGlobalWithdrawals(list);
+    renderAdminRequests();
+    renderWithdrawals();
+
+    if (action === "approved") {
+      showToast("✅ تمت الموافقة ونشر الإثبات في قناة السحوبات!");
+      const proofMsg =
+        `✅ تم إتمام عملية سحب بنجاح!
+
+` +
+        `👤 المستخدم: ${req.userName}
+` +
+        `🆔 الآيدي: ${req.userId}
+` +
+        `💎 العملة: ${req.currency}
+` +
+        `💵 القيمة: $${req.usd}
+` +
+        `👛 المحفظة: ${req.wallet.slice(0, 6)}...${req.wallet.slice(-6)}
+
+` +
+        `🤖 البوت الرسمي: @${CONFIG.BOT_USERNAME}`;
+
+      try {
+        await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: CONFIG.WITHDRAW_CHANNEL,
+            text: proofMsg
+          })
+        });
+        await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: req.userId,
+            text: `🎉 تمت الموافقة على طلب السحب (${req.id}) بقيمة $${req.usd} (${req.currency}) وإرسالها إلى محفظتك!`
+          })
+        });
+      } catch (e) {}
+    } else {
+      showToast("❌ تم رفض الطلب.");
+      try {
+        await fetch(`https://api.telegram.org/bot${CONFIG.BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: req.userId,
+            text: `❌ تم رفض طلب السحب (${req.id}). يرجى التأكد من صحة عنوان محفظة TON والمحاولة مجدداً.`
+          })
+        });
+      } catch (e) {}
+    }
+  }
+
+  // Run strict check on load
+  verifySubscriptions(false);
+</script>
 </body>
 </html>
