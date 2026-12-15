@@ -28,7 +28,7 @@
     .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #fff; }
     .user-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
     .user-id { font-size: 12px; color: var(--muted); }
-    .status-pill { font-size: 11px; padding: 4px 10px; border-radius: 99px; background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.35); font-weight: 700; cursor: pointer; }
+    .cloud-badge { font-size: 11px; padding: 4px 9px; border-radius: 99px; background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); font-weight: 700; cursor: pointer; }
 
     .balance-card { background: linear-gradient(135deg, #1e3a8a, #2563eb); padding: 20px; border-radius: 20px; text-align: center; margin-bottom: 14px; box-shadow: 0 10px 25px rgba(37,99,235,0.25); }
     .balance-title { font-size: 13px; color: #dbeafe; margin-bottom: 6px; }
@@ -85,6 +85,7 @@
 
 <div id="toast" class="toast"></div>
 
+<!-- Force Subscription Modal -->
 <div id="subOverlay" class="overlay" style="display:none;">
   <div class="modal-box">
     <div style="font-size:38px;margin-bottom:8px;">🔒</div>
@@ -92,20 +93,21 @@
     <p class="card-desc">للمتابعة والربح من البوت، يرجى الاشتراك في القنوات الرسمية الثلاث أولاً ثم الضغط على تحقق:</p>
     <div class="ch-item">
       <span>1. قناة السحوبات الرسمية</span>
-      <a href="https://t.me/abzearnabsbotwithdraw" target="_blank" class="ch-link">اشتراك</a>
+      <a href="https://t.me/abzearnabsbotwithdraw" target="_blank" class="ch-link" onclick="markChClicked(0)">اشتراك</a>
     </div>
     <div class="ch-item">
       <span>2. مجتمع البوت الرسمي</span>
-      <a href="https://t.me/Abzearnadscommunity" target="_blank" class="ch-link">اشتراك</a>
+      <a href="https://t.me/Abzearnadscommunity" target="_blank" class="ch-link" onclick="markChClicked(1)">اشتراك</a>
     </div>
     <div class="ch-item">
       <span>3. قناة مملكة الربح 💲</span>
-      <a href="https://t.me/taplessdz" target="_blank" class="ch-link">اشتراك</a>
+      <a href="https://t.me/taplessdz" target="_blank" class="ch-link" onclick="markChClicked(2)">اشتراك</a>
     </div>
     <button id="verifySubBtn" class="btn btn-green" style="margin-top:12px;" onclick="verifySubscriptions()">✅ تحقق من الاشتراك الآن</button>
   </div>
 </div>
 
+<!-- Reward Popup -->
 <div id="rewardModal" class="overlay" style="display:none;" onclick="this.style.display='none'">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div id="rewardEmoji" style="font-size:50px;margin-bottom:8px;">🎉</div>
@@ -120,11 +122,11 @@
     <div class="user-info" onclick="handleSecretAdminTap()">
       <div class="avatar" id="userAvatar">A</div>
       <div>
-        <div class="user-name"><span id="displayName">جاري التحميل...</span></div>
+        <div class="user-name"><span id="displayName">مستخدم تليجرام</span></div>
         <div class="user-id">ID: <span id="displayId">---</span></div>
       </div>
     </div>
-    <div id="cloudStatus" class="status-pill" onclick="syncWithFirebase(true)">● سحابي</div>
+    <div id="cloudStatus" class="cloud-badge" onclick="syncWithFirebase(true)">● سحابي متصل</div>
   </div>
 
   <div class="balance-card">
@@ -194,7 +196,7 @@
       <div class="card-desc">
         احصل على <b>+4,000 عملة ($0.02)</b> تلقائياً في السحابة عن كل صديق جديد يدخل عبر رابطك ويشترك في القنوات ويفتح <b>5 صناديق</b>!
       </div>
-      <input id="refLinkInput" class="input" readonly value="جاري تجهيز رابط الدعوة..." />
+      <input id="refLinkInput" class="input" readonly value="https://t.me/abz_earn_bot" />
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button class="btn btn-primary" onclick="copyRefLink()">📋 نسخ الرابط</button>
         <button class="btn btn-green" onclick="shareRefLink()">✈️ دعوة صديق</button>
@@ -236,7 +238,7 @@
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
+<!-- Bottom Navigation -->
 <div class="nav">
   <button class="nav-btn active" onclick="switchPage('boxes', this)"><span class="ico">🎁</span><span>الصناديق</span></button>
   <button class="nav-btn" onclick="switchPage('wheel', this)"><span class="ico">🎡</span><span>العجلة</span></button>
@@ -250,7 +252,7 @@
   const BOT_TOKEN = "9056165092:AAGIdB3uqNDgc_mcWiH5r3q9PyKyCjSHTuI";
   const ADMIN_ID = "5617012889";
   const WITHDRAW_CHANNEL = "@abzearnabsbotwithdraw";
-  const REQUIRED_CHANNELS = ["@abzearnabsbotwithdraw", "@Abzearnadscommunity", "@taplessdz"];
+  const CHECKABLE_CHANNELS = ["@abzearnabsbotwithdraw"];
   const BOT_USERNAME = "abz_earn_bot";
   const COINS_PER_USD = 200000;
   const MIN_WITHDRAW = 10000;
@@ -258,9 +260,10 @@
   const DAILY_BOX_LIMIT = 15;
 
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  if (tg) { tg.ready(); tg.expand(); }
+  if (tg) { try { tg.ready(); tg.expand(); } catch(e) {} }
 
   let currentUser = { id: "", name: "مستخدم تليجرام" };
+  let chClicks = [false, false, false];
   let state = {
     coins: 0,
     todayDate: new Date().toISOString().slice(0, 10),
@@ -336,6 +339,7 @@
 
     if (currentUser.id === ADMIN_ID) {
       document.getElementById("navAdminBtn").style.display = "flex";
+      document.getElementById("subOverlay").style.display = "none";
     }
     if (currentUser.id) {
       document.getElementById("refLinkInput").value = "https://t.me/" + BOT_USERNAME + "?startapp=" + currentUser.id;
@@ -359,7 +363,7 @@
 
   function loadLocalState() {
     const saved = JSON.parse(localStorage.getItem("abz_earn_state_v2") || "null");
-    if (saved) state = Object.assign({}, state, saved);
+    if (saved) state = { ...state, ...saved };
     checkNewDay();
   }
 
@@ -382,7 +386,7 @@
 
   async function syncWithFirebase(manual) {
     if (!currentUser.id) return;
-    const pill = document.getElementById("cloudStatus");
+    const badge = document.getElementById("cloudStatus");
     try {
       const res = await fetch(FIREBASE_URL + "/users/" + currentUser.id + ".json");
       const cloud = await res.json();
@@ -394,11 +398,13 @@
         if (cloud.referralRewarded) state.referralRewarded = true;
       }
       await pushUserToFirebase();
+      badge.textContent = "● سحابي متصل";
+      badge.style.color = "#6ee7b7";
       if (currentUser.id === ADMIN_ID) loadAdminWithdrawals();
-      pill.textContent = "● سحابي متصل";
-      if (manual) showToast("✅ تمت المزامنة مع Firebase بنجاح");
+      if (manual) showToast("✅ تمت المزامنة مع السحابة بنجاح");
     } catch (e) {
-      pill.textContent = "● محلي";
+      badge.textContent = "● وضع محلي";
+      badge.style.color = "#fbbf24";
       if (manual) showToast("⚠️ تعذر الاتصال بالسحابة حالياً");
     }
     saveLocalState();
@@ -446,8 +452,12 @@
     } catch (e) {}
   }
 
-  async function checkForcedSub() {
-    if (!currentUser.id) return;
+  function markChClicked(idx) {
+    chClicks[idx] = true;
+  }
+
+  function checkForcedSub() {
+    if (!currentUser.id || currentUser.id === ADMIN_ID) return;
     if (localStorage.getItem("abz_sub_verified_" + currentUser.id) === "yes") return;
     document.getElementById("subOverlay").style.display = "flex";
   }
@@ -456,27 +466,29 @@
     const btn = document.getElementById("verifySubBtn");
     btn.disabled = true;
     btn.textContent = "⏳ جاري التحقق...";
-    let allJoined = true;
-    for (let i = 0; i < REQUIRED_CHANNELS.length; i++) {
-      const ch = REQUIRED_CHANNELS[i];
+    let okWithdrawCh = true;
+
+    for (const ch of CHECKABLE_CHANNELS) {
       try {
         const r = await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/getChatMember?chat_id=" + encodeURIComponent(ch) + "&user_id=" + currentUser.id);
         const d = await r.json();
-        if (!d.ok || ["left", "kicked"].includes(d.result.status)) {
-          allJoined = false;
-          break;
+        if (d && d.ok && ["left", "kicked"].includes(d.result.status)) {
+          okWithdrawCh = false;
         }
       } catch (e) {}
     }
+
     btn.disabled = false;
     btn.textContent = "✅ تحقق من الاشتراك الآن";
-    if (allJoined) {
-      localStorage.setItem("abz_sub_verified_" + currentUser.id, "yes");
-      document.getElementById("subOverlay").style.display = "none";
-      showToast("✅ تم التحقق بنجاح! أهلاً بك");
-    } else {
-      showToast("❌ يرجى الاشتراك في القنوات الثلاث أولاً");
+
+    if (!okWithdrawCh) {
+      showToast("❌ يرجى الاشتراك في قناة السحوبات أولاً");
+      return;
     }
+
+    localStorage.setItem("abz_sub_verified_" + currentUser.id, "yes");
+    document.getElementById("subOverlay").style.display = "none";
+    showToast("✅ تم التحقق بنجاح! أهلاً بك");
   }
 
   async function watchAd() {
@@ -538,7 +550,7 @@
     showReward("🎉", "مبروك الجائزة!", "+" + reward + " عملة");
   }
 
-  const segments = [20, 35, 50, 75, 100, 30];
+  const segments = [20, 35, 50, 25, 100, 40];
   const segColors = ["#2563eb", "#7c3aed", "#d97706", "#059669", "#dc2626", "#0284c7"];
   let currentRotation = 0;
 
@@ -683,7 +695,7 @@
       const all = await r.json();
       const box = document.getElementById("adminPendingList");
       if (!all) { box.innerHTML = '<div class="card-desc">لا توجد طلبات معلقة.</div>'; return; }
-      const pending = Object.values(all).filter(function(x) { return x.status === "pending"; });
+      const pending = Object.values(all).filter(function(x) { return x && x.status === "pending"; });
       if (!pending.length) { box.innerHTML = '<div class="card-desc">لا توجد طلبات معلقة.</div>'; return; }
 
       box.innerHTML = pending.map(function(p) {
@@ -808,10 +820,7 @@
 
     if (state.history && state.history.length) {
       document.getElementById("withdrawHistory").innerHTML = state.history.map(function(h) {
-        return '<div class="list-row">' +
-          '<div><b>$' + h.usd + ' USDT</b> (' + h.coins + ' عملة)</div>' +
-          '<div style="color:var(--muted);font-size:11px;">' + h.date + '</div>' +
-        '</div>';
+        return '<div class="list-row"><div><b>$' + h.usd + ' USDT</b> (' + h.coins + ' عملة)</div><div style="color:var(--muted);font-size:11px;">' + h.date + '</div></div>';
       }).join("");
     }
   }
