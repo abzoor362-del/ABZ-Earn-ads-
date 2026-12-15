@@ -28,7 +28,7 @@
     .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #fff; }
     .user-name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
     .user-id { font-size: 12px; color: var(--muted); }
-    .cloud-badge { font-size: 11px; padding: 4px 9px; border-radius: 99px; background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); font-weight: 700; cursor: pointer; }
+    .cloud-badge { font-size: 11px; color: var(--green); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 3px 8px; border-radius: 99px; font-weight: 700; }
 
     .balance-card { background: linear-gradient(135deg, #1e3a8a, #2563eb); padding: 20px; border-radius: 20px; text-align: center; margin-bottom: 14px; box-shadow: 0 10px 25px rgba(37,99,235,0.25); }
     .balance-title { font-size: 13px; color: #dbeafe; margin-bottom: 6px; }
@@ -77,7 +77,7 @@
     .ch-item { display: flex; justify-content: space-between; align-items: center; background: var(--card2); padding: 11px 14px; border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
     .ch-link { background: var(--primary); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; }
 
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--gold); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 200; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.5); text-align: center; max-width: 90%; }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--gold); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 200; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.5); text-align: center; max-width: 92%; }
     .list-row { background: var(--card2); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 12.5px; border: 1px solid var(--border); }
   </style>
 </head>
@@ -89,7 +89,7 @@
   <div class="modal-box">
     <div style="font-size:38px;margin-bottom:8px;">🔒</div>
     <h3 style="margin-bottom:6px;">الاشتراك الإجباري مطلوب</h3>
-    <p class="card-desc">للمتابعة والربح من البوت، يرجى الاشتراك في القنوات الرسمية الثلاث أولاً ثم الضغط على تحقق:</p>
+    <p class="card-desc">يرجى الاشتراك في القنوات الرسمية الثلاث أولاً ثم الضغط على زر التحقق:</p>
     <div class="ch-item">
       <span>1. قناة السحوبات الرسمية</span>
       <a href="https://t.me/abzearnabsbotwithdraw" target="_blank" class="ch-link">اشتراك</a>
@@ -124,7 +124,10 @@
         <div class="user-id">ID: <span id="displayId">---</span></div>
       </div>
     </div>
-    <div class="cloud-badge" id="cloudStatus" onclick="syncWithFirebase(true)">● سحابي متصل</div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="cloudStatus" class="cloud-badge">● سحابي</span>
+      <button style="background:var(--card2);border:1px solid var(--border);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer;" onclick="syncWithFirebase(true)">🔄</button>
+    </div>
   </div>
 
   <div class="balance-card">
@@ -134,6 +137,7 @@
     <div class="rate-note">معادلة الصرف: 200,000 عملة = $1.00 | الحد الأدنى للسحب: $0.05 (10,000 عملة)</div>
   </div>
 
+  <!-- PAGE 1: BOXES -->
   <div id="page-boxes" class="page active">
     <div class="card">
       <div class="card-title">🎁 المكافأة اليومية المجانية</div>
@@ -170,6 +174,7 @@
     </div>
   </div>
 
+  <!-- PAGE 2: WHEEL -->
   <div id="page-wheel" class="page">
     <div class="card" style="text-align:center;">
       <div class="card-title" style="justify-content:center;">🎡 عجلة الحظ اليومية الكبرى</div>
@@ -185,6 +190,7 @@
     </div>
   </div>
 
+  <!-- PAGE 3: FRIENDS -->
   <div id="page-friends" class="page">
     <div class="card">
       <div class="card-title">👥 ادعُ أصدقاءك واربح +4,000 عملة ($0.02)</div>
@@ -203,6 +209,7 @@
     </div>
   </div>
 
+  <!-- PAGE 4: WITHDRAW -->
   <div id="page-withdraw" class="page">
     <div class="card">
       <div class="card-title">💸 سحب الأرباح (USDT - شبكة TON)</div>
@@ -217,13 +224,22 @@
     </div>
   </div>
 
+  <!-- PAGE 5: ADMIN -->
   <div id="page-admin" class="page">
+    <div class="card">
+      <div class="card-title">🔑 تحديث توكن البوت (Bot Token)</div>
+      <div class="card-desc">إذا قمت بتغيير توكن البوت في BotFather، الصقه هنا واضغط حفظ ليُحدّث فوراً لجميع المستخدمين:</div>
+      <input id="adminBotTokenInput" class="input" placeholder="الصق توكن البوت الجديد هنا" />
+      <button class="btn btn-primary" onclick="saveAdminBotToken()">💾 حفظ التوكن في السحابة</button>
+    </div>
+
     <div class="card">
       <div class="card-title">🎁 إرسال / زيادة عملات لمستخدم في السحابة</div>
       <input id="adminTargetId" class="input" placeholder="رقم ID المستخدم (مثال: 5617012889)" />
       <input id="adminCoinsAmount" class="input" type="number" placeholder="عدد العملات (مثال: 10000)" />
       <button class="btn btn-gold" onclick="adminAddCoins()">💎 إضافة العملات في السحابة فوراً</button>
     </div>
+
     <div class="card">
       <div class="card-title">⏳ طلبات السحب المعلقة (السحابية)</div>
       <div id="adminPendingList"><div class="card-desc">لا توجد طلبات معلقة حالياً.</div></div>
@@ -241,10 +257,9 @@
 
 <script>
   const FIREBASE_URL = "https://abz-earn-default-rtdb.firebaseio.com";
-  const BOT_TOKEN = "9056165092:AAGIdB3uqNDgc_mcWiH5r3q9PyKyCjSHTuI";
+  let BOT_TOKEN = localStorage.getItem("abz_bot_token_v1") || "9056165092:AAGIdB3uqNDgc_mcWiH5r3q9PyKyCjSHTuI";
   const ADMIN_ID = "5617012889";
   const WITHDRAW_CHANNEL = "@abzearnabsbotwithdraw";
-  const CHECKABLE_CHANNELS = ["@abzearnabsbotwithdraw"];
   const BOT_USERNAME = "abz_earn_bot";
   const COINS_PER_USD = 200000;
   const MIN_WITHDRAW = 10000;
@@ -330,9 +345,10 @@
 
     if (currentUser.id === ADMIN_ID) {
       document.getElementById("navAdminBtn").style.display = "flex";
+      document.getElementById("adminBotTokenInput").value = BOT_TOKEN;
     }
     if (currentUser.id) {
-      document.getElementById("refLinkInput").value = "https://t.me/" + BOT_USERNAME + "?startapp=" + currentUser.id;
+      document.getElementById("refLinkInput").value = `https://t.me/${BOT_USERNAME}?startapp=${currentUser.id}`;
     }
   }
 
@@ -353,7 +369,7 @@
 
   function loadLocalState() {
     const saved = JSON.parse(localStorage.getItem("abz_earn_state_v2") || "null");
-    if (saved) state = Object.assign({}, state, saved);
+    if (saved) state = { ...state, ...saved };
     checkNewDay();
   }
 
@@ -374,11 +390,42 @@
     }
   }
 
-  async function syncWithFirebase(manual) {
-    if (!currentUser.id) return;
-    const badge = document.getElementById("cloudStatus");
+  async function syncCloudConfig() {
     try {
-      const res = await fetch(FIREBASE_URL + "/users/" + currentUser.id + ".json");
+      const r = await fetch(`${FIREBASE_URL}/config/botToken.json`);
+      const tok = await r.json();
+      if (tok && typeof tok === "string" && tok.includes(":")) {
+        BOT_TOKEN = tok;
+        localStorage.setItem("abz_bot_token_v1", tok);
+        if (document.getElementById("adminBotTokenInput")) {
+          document.getElementById("adminBotTokenInput").value = tok;
+        }
+      }
+    } catch (e) {}
+  }
+
+  async function saveAdminBotToken() {
+    const tok = document.getElementById("adminBotTokenInput").value.trim();
+    if (!tok || !tok.includes(":")) return showToast("❌ أدخل توكن بوت صحيح من BotFather");
+    try {
+      await fetch(`${FIREBASE_URL}/config/botToken.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tok)
+      });
+      BOT_TOKEN = tok;
+      localStorage.setItem("abz_bot_token_v1", tok);
+      showToast("✅ تم حفظ توكن البوت وتحديثه لجميع المستخدمين!");
+    } catch (e) {
+      showToast("❌ تعذر حفظ التوكن في السحابة");
+    }
+  }
+
+  async function syncWithFirebase(manual = false) {
+    await syncCloudConfig();
+    if (!currentUser.id) return;
+    try {
+      const res = await fetch(`${FIREBASE_URL}/users/${currentUser.id}.json`);
       const cloud = await res.json();
       if (cloud) {
         state.coins = Math.max(Number(state.coins || 0), Number(cloud.coins || 0));
@@ -388,12 +435,12 @@
         if (cloud.referralRewarded) state.referralRewarded = true;
       }
       await pushUserToFirebase();
-      badge.textContent = "● سحابي متصل";
+      document.getElementById("cloudStatus").textContent = "● سحابي متصل";
       if (currentUser.id === ADMIN_ID) loadAdminWithdrawals();
-      if (manual) showToast("✅ تمت المزامنة مع السحابة");
+      if (manual) showToast("✅ تمت المزامنة مع السحابة بنجاح");
     } catch (e) {
-      badge.textContent = "● محلي";
-      if (manual) showToast("⚠️ تعذر الاتصال بالسحابة");
+      document.getElementById("cloudStatus").textContent = "● محلي";
+      if (manual) showToast("⚠️ تعذر الاتصال بالسحابة حالياً");
     }
     saveLocalState();
     updateUI();
@@ -402,7 +449,7 @@
   async function pushUserToFirebase() {
     if (!currentUser.id) return;
     try {
-      await fetch(FIREBASE_URL + "/users/" + currentUser.id + ".json", {
+      await fetch(`${FIREBASE_URL}/users/${currentUser.id}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -422,12 +469,12 @@
   async function checkAndPayReferral() {
     if (!state.referrerId || state.referralRewarded || state.totalBoxes < 5 || state.referrerId === currentUser.id) return;
     try {
-      const res = await fetch(FIREBASE_URL + "/users/" + state.referrerId + ".json");
+      const res = await fetch(`${FIREBASE_URL}/users/${state.referrerId}.json`);
       const refUser = await res.json();
       if (refUser) {
         const newCoins = Number(refUser.coins || 0) + REFERRAL_BONUS;
         const newCount = Number(refUser.referralsCount || 0) + 1;
-        await fetch(FIREBASE_URL + "/users/" + state.referrerId + ".json", {
+        await fetch(`${FIREBASE_URL}/users/${state.referrerId}.json`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ coins: newCoins, referralsCount: newCount })
@@ -435,14 +482,14 @@
         state.referralRewarded = true;
         saveLocalState();
         await pushUserToFirebase();
-        sendTgMsg(state.referrerId, "🎉 مبروك! صديقك (" + currentUser.name + ") أكمل 5 صناديق وتمت إضافة +" + REFERRAL_BONUS + " عملة ($0.02) إلى رصيدك تلقائياً!");
+        await sendTgMsg(state.referrerId, `مبروك! صديقك (${currentUser.name}) أكمل 5 صناديق وتمت إضافة +${REFERRAL_BONUS} عملة ($0.02) إلى رصيدك تلقائيا!`);
       }
     } catch (e) {}
   }
 
   function checkForcedSub() {
     if (!currentUser.id || currentUser.id === ADMIN_ID) return;
-    if (localStorage.getItem("abz_sub_ok_" + currentUser.id) === "yes") return;
+    if (localStorage.getItem("abz_sub_verified_" + currentUser.id) === "yes") return;
     document.getElementById("subOverlay").style.display = "flex";
   }
 
@@ -451,25 +498,21 @@
     btn.disabled = true;
     btn.textContent = "⏳ جاري التحقق...";
     let ok = true;
-    for (let i = 0; i < CHECKABLE_CHANNELS.length; i++) {
-      const ch = CHECKABLE_CHANNELS[i];
-      try {
-        const r = await fetch("https://api.telegram.org/bot" + BOT_TOKEN + "/getChatMember?chat_id=" + encodeURIComponent(ch) + "&user_id=" + currentUser.id);
-        const d = await r.json();
-        if (d.ok && (d.result.status === "left" || d.result.status === "kicked")) {
-          ok = false;
-          break;
-        }
-      } catch (e) {}
-    }
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(WITHDRAW_CHANNEL)}&user_id=${currentUser.id}`);
+      const d = await r.json();
+      if (d.ok && ["left", "kicked"].includes(d.result.status)) {
+        ok = false;
+      }
+    } catch (e) {}
     btn.disabled = false;
     btn.textContent = "✅ تحقق من الاشتراك الآن";
     if (ok) {
-      localStorage.setItem("abz_sub_ok_" + currentUser.id, "yes");
+      localStorage.setItem("abz_sub_verified_" + currentUser.id, "yes");
       document.getElementById("subOverlay").style.display = "none";
       showToast("✅ تم التحقق بنجاح! أهلاً بك");
     } else {
-      showToast("❌ يرجى الاشتراك في قناة السحوبات أولاً");
+      showToast("❌ يرجى الاشتراك في القنوات أولاً ثم الضغط على تحقق");
     }
   }
 
@@ -529,10 +572,10 @@
     await pushUserToFirebase();
     await checkAndPayReferral();
     updateUI();
-    showReward("🎉", "مبروك الجائزة!", "+" + reward + " عملة");
+    showReward("🎉", "مبروك الجائزة!", `+${reward} عملة`);
   }
 
-  const segments = [20, 35, 50, 25, 100, 40];
+  const segments = [20, 50, 30, 100, 25, 40];
   const segColors = ["#2563eb", "#7c3aed", "#d97706", "#059669", "#dc2626", "#0284c7"];
   let currentRotation = 0;
 
@@ -583,44 +626,45 @@
     const sliceDeg = 360 / segments.length;
     const targetDeg = 360 * 5 + (360 - (idx * sliceDeg + sliceDeg / 2));
     currentRotation += targetDeg;
-    document.getElementById("wheelCanvas").style.transform = "rotate(" + currentRotation + "deg)";
+    document.getElementById("wheelCanvas").style.transform = `rotate(${currentRotation}deg)`;
     document.getElementById("spinBtn").disabled = true;
 
-    setTimeout(async function() {
+    setTimeout(async () => {
       const prize = segments[idx];
       state.wheelSpunToday = true;
       state.coins += prize;
       saveLocalState();
       await pushUserToFirebase();
       updateUI();
-      showReward("🎡", "جائزة عجلة الحظ!", "+" + prize + " عملة");
+      showReward("🎡", "جائزة عجلة الحظ!", `+${prize} عملة`);
     }, 4100);
   }
 
-  // ====== RELIABLE TELEGRAM MESSAGE SENDER (GET BEACON + FETCH) ======
-  function sendTgMsg(chatId, text) {
-    return new Promise(function(resolve) {
-      try {
-        const cleanText = String(text).replace(/[<>]/g, "");
-        const url = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage?chat_id=" + encodeURIComponent(String(chatId)) + "&text=" + encodeURIComponent(cleanText);
-        // Primary: fetch with no-cors so Telegram WebView never blocks the request
-        fetch(url, { mode: "no-cors" }).catch(function() {});
-        // Fallback: Image ping ensures delivery even if fetch is aborted on navigation
-        const img = new Image();
-        img.onload = img.onerror = function() { resolve(true); };
-        img.src = url + "&_t=" + Date.now();
-        setTimeout(function() { resolve(true); }, 1200);
-      } catch (e) {
-        resolve(false);
+  async function sendTgMsg(chatId, text) {
+    const cleanText = String(text).replace(/[<>]/g, "");
+    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(String(chatId))}&text=${encodeURIComponent(cleanText)}`;
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.ok) {
+        return { ok: false, error: data.description || "Telegram Error" };
       }
-    });
+      return { ok: true };
+    } catch (e) {
+      try {
+        await fetch(url, { mode: "no-cors" });
+        return { ok: true };
+      } catch (e2) {
+        return { ok: false, error: "Network blocked" };
+      }
+    }
   }
 
   async function submitWithdraw() {
     const wallet = document.getElementById("walletInput").value.trim();
     const amount = Number(document.getElementById("withdrawAmount").value);
     if (!wallet || wallet.length < 10) return showToast("❌ أدخل عنوان محفظة TON صحيح");
-    if (!amount || amount < MIN_WITHDRAW) return showToast("❌ الحد الأدنى للسحب " + MIN_WITHDRAW + " عملة");
+    if (!amount || amount < MIN_WITHDRAW) return showToast(`❌ الحد الأدنى للسحب ${MIN_WITHDRAW} عملة`);
     if (amount > state.coins) return showToast("❌ رصيدك غير كافٍ");
 
     const btn = document.getElementById("withdrawBtn");
@@ -630,12 +674,12 @@
     const usd = (amount / COINS_PER_USD).toFixed(4);
     const reqId = "W" + Date.now();
     const reqObj = {
-      reqId: reqId,
-      userId: currentUser.id || "Unknown",
-      name: currentUser.name || "User",
+      reqId,
+      userId: currentUser.id,
+      name: currentUser.name,
       coins: amount,
-      usd: usd,
-      wallet: wallet,
+      usd,
+      wallet,
       status: "pending",
       date: new Date().toLocaleString("ar-EG")
     };
@@ -645,19 +689,22 @@
       state.history.unshift(reqObj);
       saveLocalState();
       await pushUserToFirebase();
-
-      await fetch(FIREBASE_URL + "/withdrawals/" + reqId + ".json", {
+      await fetch(`${FIREBASE_URL}/withdrawals/${reqId}.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(reqObj)
       });
 
-      const msg = "💸 طلب سحب جديد!\n👤 الاسم: " + reqObj.name + "\n🆔 ID: " + reqObj.userId + "\n💎 العملات: " + amount + "\n💵 القيمة: $" + usd + " USDT\n👛 محفظة TON:\n" + wallet;
-      await sendTgMsg(ADMIN_ID, msg);
+      const msg = `طلب سحب جديد\nالاسم: ${currentUser.name}\nID: ${currentUser.id}\nالعملات: ${amount}\nالقيمة: $${usd} USDT\nمحفظة TON:\n${wallet}`;
+      const tgRes = await sendTgMsg(ADMIN_ID, msg);
 
       document.getElementById("withdrawAmount").value = "";
       updateUI();
-      showToast("✅ تم إرسال طلب السحب للأدمن بنجاح!");
+      if (tgRes.ok) {
+        showToast("✅ تم إرسال طلب السحب للأدمن بنجاح!");
+      } else {
+        showToast(`✅ سُجّل الطلب في السحابة، لكن تنبيه تليجرام فشل: ${tgRes.error}`);
+      }
     } catch (e) {
       showToast("⚠️ حدث خطأ أثناء الإرسال");
     } finally {
@@ -671,10 +718,10 @@
     const amt = Number(document.getElementById("adminCoinsAmount").value);
     if (!tid || !amt) return showToast("❌ أدخل الـ ID وعدد العملات");
     try {
-      const r = await fetch(FIREBASE_URL + "/users/" + tid + ".json");
+      const r = await fetch(`${FIREBASE_URL}/users/${tid}.json`);
       const u = (await r.json()) || { id: tid, name: "User", coins: 0 };
       const updated = Number(u.coins || 0) + amt;
-      await fetch(FIREBASE_URL + "/users/" + tid + ".json", {
+      await fetch(`${FIREBASE_URL}/users/${tid}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ coins: updated })
@@ -684,8 +731,8 @@
         saveLocalState();
         updateUI();
       }
-      await sendTgMsg(tid, "🎁 هدية من الإدارة! تمت إضافة +" + amt + " عملة إلى رصيدك في البوت.");
-      showToast("✅ تمت إضافة " + amt + " عملة للمستخدم " + tid);
+      await sendTgMsg(tid, `هدية من الإدارة! تمت إضافة +${amt} عملة إلى رصيدك في البوت.`);
+      showToast(`✅ تمت إضافة ${amt} عملة للمستخدم ${tid}`);
     } catch (e) {
       showToast("❌ فشل التحديث في السحابة");
     }
@@ -693,52 +740,57 @@
 
   async function loadAdminWithdrawals() {
     try {
-      const r = await fetch(FIREBASE_URL + "/withdrawals.json");
+      const r = await fetch(`${FIREBASE_URL}/withdrawals.json`);
       const all = await r.json();
       const box = document.getElementById("adminPendingList");
       if (!all) { box.innerHTML = '<div class="card-desc">لا توجد طلبات معلقة.</div>'; return; }
-      const pending = Object.values(all).filter(function(x) { return x && x.status === "pending"; });
+      const pending = Object.values(all).filter(x => x.status === "pending");
       if (!pending.length) { box.innerHTML = '<div class="card-desc">لا توجد طلبات معلقة.</div>'; return; }
 
-      box.innerHTML = pending.map(function(p) {
-        return '<div class="list-row">' +
-          '<div><b>' + p.name + '</b> (ID: ' + p.userId + ')</div>' +
-          '<div>المبلغ: <b>' + p.coins + '</b> عملة ($' + p.usd + ')</div>' +
-          '<div style="word-break:break-all;color:var(--gold);margin:4px 0;">' + p.wallet + '</div>' +
-          '<div style="display:flex;gap:6px;margin-top:6px;">' +
-            '<button class="btn btn-green" style="padding:7px;" onclick="approveWithdraw(\'' + p.reqId + '\')">✅ موافقة ونشر</button>' +
-            '<button class="btn btn-red" style="padding:7px;" onclick="rejectWithdraw(\'' + p.reqId + '\')">❌ رفض</button>' +
-          '</div>' +
-        '</div>';
-      }).join("");
+      box.innerHTML = pending.map(p => `
+        <div class="list-row">
+          <div><b>${p.name}</b> (ID: ${p.userId})</div>
+          <div>المبلغ: <b>${p.coins}</b> عملة ($${p.usd})</div>
+          <div style="word-break:break-all;color:var(--gold);margin:4px 0;">${p.wallet}</div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <button class="btn btn-green" style="padding:7px;" onclick="approveWithdraw('${p.reqId}')">✅ موافقة ونشر</button>
+            <button class="btn btn-red" style="padding:7px;" onclick="rejectWithdraw('${p.reqId}')">❌ رفض</button>
+          </div>
+        </div>
+      `).join("");
     } catch (e) {}
   }
 
   async function approveWithdraw(reqId) {
     try {
-      const r = await fetch(FIREBASE_URL + "/withdrawals/" + reqId + ".json");
+      const r = await fetch(`${FIREBASE_URL}/withdrawals/${reqId}.json`);
       const p = await r.json();
       if (!p) return;
-      await fetch(FIREBASE_URL + "/withdrawals/" + reqId + ".json", {
+
+      const proof = `تم الدفع بنجاح!\nالمستفيد: ${p.name}\nالعملات: ${p.coins}\nالمبلغ: $${p.usd} USDT (TON)\nالبوت: @${BOT_USERNAME}`;
+      const chRes = await sendTgMsg(WITHDRAW_CHANNEL, proof);
+
+      if (!chRes.ok) {
+        showToast(`❌ فشل النشر في القناة: ${chRes.error} (تأكد من توكن البوت وصلاحية النشر)`);
+        return;
+      }
+
+      await fetch(`${FIREBASE_URL}/withdrawals/${reqId}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: "paid" })
       });
-      const proof = "✅ تم الدفع بنجاح!\n👤 المستفيد: " + p.name + "\n💎 العملات: " + p.coins + "\n💵 المبلغ: $" + p.usd + " USDT (TON)\n🤖 البوت: @" + BOT_USERNAME;
-      await sendTgMsg(WITHDRAW_CHANNEL, proof);
-      if (p.userId && /^\d+$/.test(String(p.userId))) {
-        await sendTgMsg(p.userId, "🎉 تمت الموافقة على سحبك بقيمة $" + p.usd + " USDT وتحويله إلى محفظتك!");
-      }
+      await sendTgMsg(p.userId, `تمت الموافقة على سحبك بقيمة $${p.usd} USDT وتحويله إلى محفظتك!`);
       loadAdminWithdrawals();
-      showToast("✅ تم الاعتماد ونشر الإثبات في القناة");
+      showToast("✅ تم الاعتماد ونشر الإثبات في القناة بنجاح!");
     } catch (e) {
-      showToast("⚠️ تعذر إتمام العملية");
+      showToast("❌ خطأ في الاتصال");
     }
   }
 
   async function rejectWithdraw(reqId) {
     try {
-      await fetch(FIREBASE_URL + "/withdrawals/" + reqId + ".json", {
+      await fetch(`${FIREBASE_URL}/withdrawals/${reqId}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: "rejected" })
@@ -751,19 +803,19 @@
   function copyRefLink() {
     const inp = document.getElementById("refLinkInput");
     inp.select();
-    if (navigator.clipboard) navigator.clipboard.writeText(inp.value);
+    navigator.clipboard && navigator.clipboard.writeText(inp.value);
     showToast("📋 تم نسخ رابط الدعوة");
   }
 
   function shareRefLink() {
     const link = document.getElementById("refLinkInput").value;
     const text = encodeURIComponent("اربح عملات USDT مجاناً من فتح الصناديق اليومية! 🎁💵");
-    window.open("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + text, "_blank");
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${text}`, "_blank");
   }
 
   function switchPage(page, btn) {
-    document.querySelectorAll(".page").forEach(function(p) { p.classList.remove("active"); });
-    document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("page-" + page).classList.add("active");
     btn.classList.add("active");
     if (page === "wheel") drawWheel();
@@ -775,7 +827,7 @@
     t.textContent = msg;
     t.style.display = "block";
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(function() { t.style.display = "none"; }, 3000);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 4000);
   }
 
   function showReward(emoji, title, text) {
@@ -817,12 +869,12 @@
     spinBtn.disabled = state.wheelSpunToday || state.dailyBoxes < 5;
 
     if (state.history && state.history.length) {
-      document.getElementById("withdrawHistory").innerHTML = state.history.map(function(h) {
-        return '<div class="list-row">' +
-          '<div><b>$' + h.usd + ' USDT</b> (' + h.coins + ' عملة)</div>' +
-          '<div style="color:var(--muted);font-size:11px;">' + h.date + '</div>' +
-        '</div>';
-      }).join("");
+      document.getElementById("withdrawHistory").innerHTML = state.history.map(h => `
+        <div class="list-row">
+          <div><b>$${h.usd} USDT</b> (${h.coins} عملة)</div>
+          <div style="color:var(--muted);font-size:11px;">${h.date}</div>
+        </div>
+      `).join("");
     }
   }
 
